@@ -1,7 +1,7 @@
 [tasks.bootstrap]
 description = "Run common setup, then role-specific bootstrap"
 depends = ["bootstrap:common"]
-run = ["mise run bootstrap:env", "mise run bootstrap:unit"]
+run = ["mise run bootstrap:env"]
 
 [tasks."bootstrap:install"]
 run = ["mise install", "hk install --mise"]
@@ -18,16 +18,14 @@ run = [
 
 [tasks."bootstrap:dirs"]
 depends = ["bootstrap:install"]
-run = [
-  """
+run = ["""
     mkdir -p "$HOME/.cache" "$HOME/.config" \
       "$HOME/.local/share" "$HOME/.local/state" \
       "$HOME/media" "$HOME/media/documents" \
       "$HOME/media/videos" "$HOME/media/pictures" \
       "$HOME/media/music" "$HOME/downloads" \
       "$HOME/projects" "$HOME/media/games/saves/renpy"
-    """
-]
+    """]
 
 [tasks."bootstrap:age"]
 run = [

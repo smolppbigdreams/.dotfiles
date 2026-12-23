@@ -20,6 +20,9 @@ chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/headless.sh \
 ~/dotfiles/scripts/laptop.sh
 
+tailscale up --auth-key='$TAILSCALE_PI_KEY
+
+rm -r ~/.config/fish
 echo 'env = ["laptop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 ufw --force enable

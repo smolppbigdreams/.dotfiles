@@ -76,11 +76,6 @@ ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
 # Services
 # ==========================================
 
-[bootstrap.services.greetd]
-scope = "system"
-state = "unchanged"
-enabled = true
-
 [bootstrap.linux.systemd.units.ludusavi-backup]
 type = "oneshot"
 exec_start = "/usr/bin/ludusavi backup --force --path %h/media/games/saves"

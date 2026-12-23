@@ -1,10 +1,7 @@
-# Enable environment suffixes in conf.d/ (e.g., conf.d/tools.server.toml)
 env_conf_d = true
 
-# Automatically activate platform environments (unix, linux/macos, linux-x86_64/macos-aarch64)
 auto_env = true
 
-# Named environment presets so each machine only needs a single role name in miserc.local.toml
 [env_sets]
 desktop = ["workstation", "desktop"]
 laptop = ["workstation", "laptop"]

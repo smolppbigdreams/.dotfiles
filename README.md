@@ -17,11 +17,11 @@ ufw --force enable
 sudo cachyos-rate-mirrors
 sudo pacman -S --needed paru base-devel mise croc age
 
-sudo pacman -R croc
+
 
 cd ~/.config
 rm -r fish ~/.config/user-dirs.dirs
-cd ..
+cd ~
 
 chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/base.sh \
@@ -30,10 +30,12 @@ chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/headless.sh \
 ~/dotfiles/scripts/laptop.sh
 
-echo 'env = ["laptop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
+echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise bootstrap
 
+
+sudo pacman -R croc
 tailscale up --auth-key='$TAILSCALE_LAPTOP_KEY'
 
 ```

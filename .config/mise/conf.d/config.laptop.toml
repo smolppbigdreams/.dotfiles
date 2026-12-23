@@ -2,7 +2,7 @@
 # Filesystem
 # ==========================================
 
-[bootstrap.files."/home/workstation/.config/umbriel/settings/display.toml"]
+[bootstrap.files."/home/workstation/.dotfiles/.config/umbriel/settings/display.toml"]
 owner = "workstation"
 group = "workstation"
 mode = "0644"

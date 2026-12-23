@@ -3,6 +3,7 @@ miserc.local.toml
 *.local.toml
 
 *age.txt
+.config/umbriel/settings/display.toml
 
 /target
 locks

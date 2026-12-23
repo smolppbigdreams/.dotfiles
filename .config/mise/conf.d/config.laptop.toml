@@ -1,9 +1,19 @@
-[bootstrap.files."/home/workstation/.config/umbriel/display.toml"]
-owner = "root"
-group = "root"
+# ==========================================
+# Filesystem
+# ==========================================
+
+[bootstrap.files."/home/workstation/.config/umbriel/settings/display.toml"]
+owner = "workstation"
+group = "workstation"
 mode = "0644"
 content = """
-[Service]
-ExecStart=
-ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
+[output.eDP-1]
+mode = "2160x1440@60"
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false
 """

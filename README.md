@@ -17,8 +17,6 @@ ufw --force enable
 sudo cachyos-rate-mirrors
 sudo pacman -S --needed paru base-devel mise croc age
 
-
-
 cd ~/.config
 rm -r fish ~/.config/user-dirs.dirs
 cd ~
@@ -34,11 +32,14 @@ echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise bootstrap
 
+croc send ~/.config/secrets/age.txt
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 plymouth-set-default-theme -R connect
 
-sudo pacman -R croc
-tailscale up --auth-key='$TAILSCALE_LAPTOP_KEY'
+sudo pacman -R croc alacritty
+tailscale up --auth-key='$TAILSCALE_DESKTOP_KEY'
 
+reboot
 ```
 
 Then initiate the automated installation script by running:

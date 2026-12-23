@@ -164,6 +164,5 @@ allow_lockout = true
 [tasks."bootstrap:env"]
 run = [
   "systemctl set-default graphical.target",
-  "plymouth-set-default-theme -R connect",
   "gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark",
 ]

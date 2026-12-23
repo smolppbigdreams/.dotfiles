@@ -34,6 +34,7 @@ echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise bootstrap
 
+plymouth-set-default-theme -R connect
 
 sudo pacman -R croc
 tailscale up --auth-key='$TAILSCALE_LAPTOP_KEY'

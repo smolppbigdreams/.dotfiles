@@ -7,24 +7,12 @@ run = ["mise run bootstrap:env"]
 run = ["mise install", "hk install --mise"]
 
 [tasks."bootstrap:common"]
-depends = ["bootstrap:dirs"]
 run = [
   "systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target",
   "tldr --update",
   "mise run bootstrap:age",
   "mise run bootstrap:podman",
 ]
-
-[tasks."bootstrap:dirs"]
-depends = ["bootstrap:install"]
-run = ["""
-    mkdir -p "$HOME/.cache" "$HOME/.config" \
-      "$HOME/.local/share" "$HOME/.local/state" \
-      "$HOME/media" "$HOME/media/documents" \
-      "$HOME/media/videos" "$HOME/media/pictures" \
-      "$HOME/media/music" "$HOME/downloads" \
-      "$HOME/projects" "$HOME/media/games/saves/renpy"
-    """]
 
 [tasks."bootstrap:age"]
 run = [

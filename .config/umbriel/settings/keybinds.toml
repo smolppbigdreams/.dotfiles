@@ -1,10 +1,10 @@
 [keybinds]
-"Mod+Return" = { action = "spawn uwsm-app -- foot", repeat = false }
+"Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Escape" = "spawn uwsm stop"
+"Mod+Escape" = { action = "window-close", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-"Mod+V" = { action = "spawn uwsm-app -- firefox", repeat = false }
+"Mod+V" = { action = "spawn firefox", repeat = false }
 
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }

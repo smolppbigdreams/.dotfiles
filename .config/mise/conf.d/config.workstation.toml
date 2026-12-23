@@ -41,7 +41,6 @@
 
 "pacman:coolercontrold" = "latest"
 "pacman:coolercontrol" = "latest"
-"pacman:uwsm" = "latest"
 "pacman:tailscale" = "latest"
 "pacman:firefox" = "latest"
 "pacman:luciole" = "latest"

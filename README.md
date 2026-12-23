@@ -16,8 +16,9 @@ After the dotfiles are downloaded, make the scripts executable:
 ufw --force enable
 sudo pacman -S --needed paru base-devel mise
 
-
-rm -r ~/.config/fish ~/.config/user-dirs.dirs
+cd ~/.config
+rm -r fish ~/.config/user-dirs.dirs
+cd ..
 
 chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/base.sh \

@@ -1,0 +1,9 @@
+[bootstrap.files."/home/workstation/.config/umbriel/display.toml"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
+"""

@@ -17,6 +17,8 @@ ufw --force enable
 sudo cachyos-rate-mirrors
 sudo pacman -S --needed paru base-devel mise croc age
 
+git clone https://github.com/smallppbigdreams/.dotfiles
+
 cd ~/.config
 rm -r fish ~/.config/user-dirs.dirs
 cd ~
@@ -32,6 +34,7 @@ echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise bootstrap
 
+umbriel outputs
 croc send ~/.config/secrets/age.txt
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 plymouth-set-default-theme -R connect
@@ -40,6 +43,8 @@ sudo pacman -R croc alacritty
 tailscale up --auth-key='$TAILSCALE_DESKTOP_KEY'
 
 reboot
+
+git fetch origin && git pull --ff-only
 ```
 
 Then initiate the automated installation script by running:

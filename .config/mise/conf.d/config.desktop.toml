@@ -4,3 +4,23 @@
 
 [bootstrap.packages]
 "pacman:openrgb" = "latest"
+
+# ==========================================
+# Filesystem
+# ==========================================
+
+[bootstrap.files."/home/workstation/.config/umbriel/settings/display.toml"]
+owner = "workstation"
+group = "workstation"
+mode = "0644"
+content = """
+[output.eDP-1]
+mode = "2160x1440@60"
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false
+"""

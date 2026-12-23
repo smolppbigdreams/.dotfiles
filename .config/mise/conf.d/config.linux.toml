@@ -18,19 +18,25 @@ run = [
 
 [tasks."bootstrap:dirs"]
 depends = ["bootstrap:install"]
-run = ["""
+run = [
+  """
     mkdir -p "$HOME/.cache" "$HOME/.config" \
       "$HOME/.local/share" "$HOME/.local/state" \
       "$HOME/media" "$HOME/media/documents" \
       "$HOME/media/videos" "$HOME/media/pictures" \
       "$HOME/media/music" "$HOME/downloads" \
       "$HOME/projects" "$HOME/media/games/saves/renpy"
-    """]
+
+    rm -r "$HOME/Desktop" "$HOME/Documents" "$HOME/Downloads" \
+        "$HOME/Music" "$HOME/Pictures" "$HOME/Projects" \
+        "$HOME/Public" "$HOME/Templates" "$HOME/Videos"
+    """
+]
 
 [tasks."bootstrap:age"]
 run = [
-  "mise exec -- mkdir -p $HOME/.config/secrets",
-  "mise exec -- age-keygen -o ~/.config/secrets/age.txt",
+  "mkdir -p $HOME/.config/secrets",
+  "test -f ~/.config/secrets/age.txt || age-keygen -o ~/.config/secrets/age.txt",
 ]
 
 [dotfiles]
@@ -40,7 +46,7 @@ run = [
 "~/.config/environment.d/10-common-vars.conf" = { source = "~/.dotfiles/.config/environment.d/10-common-vars.conf" }
 "~/.config/fish" = { source = "~/.dotfiles/.config/fish" }
 "~/.config/mise" = { source = "~/.dotfiles/.config/mise" }
-"~/.config/secrets" = { source = "~/.dotfiles/.config/secrets" }
+"~/.config/secrets/secrets.yaml" = { source = "~/.dotfiles/.config/secrets/secrets.yaml" }
 "~/.config/.sops.yaml" = { source = "~/.dotfiles/.config/.sops.yaml" }
 "~/.config/starship.toml" = { source = "~/.dotfiles/.config/starship.toml" }
 "~/.config/user-dirs.conf" = { source = "~/.dotfiles/.config/user-dirs.conf" }

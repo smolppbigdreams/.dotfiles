@@ -13,6 +13,12 @@ Once the minimal install is completed and you've booted into the terminal, downl
 After the dotfiles are downloaded, make the scripts executable:
 
 ```bash
+ufw --force enable
+sudo pacman -S --needed paru base-devel mise
+
+
+rm -r ~/.config/fish ~/.config/user-dirs.dirs
+
 chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/base.sh \
 ~/dotfiles/scripts/desktop.sh \
@@ -20,16 +26,11 @@ chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/headless.sh \
 ~/dotfiles/scripts/laptop.sh
 
-tailscale up --auth-key='$TAILSCALE_PI_KEY
-
-rm -r ~/.config/fish
 echo 'env = ["laptop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
-ufw --force enable
-sudo pacman -S --needed paru base-devel mise
+mise bootstrap
 
-echo 'env = ["workstation"]' > ~/.dotfiles/.config/mise/miserc.local.toml
-MISE_CONFIG_DIR=~/.dotfiles/.config/mise mise bootstrap
+tailscale up --auth-key='$TAILSCALE_LAPTOP_KEY'
 
 ```
 

@@ -35,6 +35,11 @@ silent = true
 env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
 run = "sops --config .config/.sops.yaml .config/secrets/secrets.yaml"
 
+["secrets:decrypt"]
+description = "Encrypt secrets"
+env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
+run = "sops --config .config/.sops.yaml decrypt -i .config/secrets/secrets.yaml"
+
 ["secrets:encrypt"]
 description = "Encrypt secrets"
 env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }

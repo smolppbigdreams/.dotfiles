@@ -10,7 +10,6 @@ run = ["mise install", "hk install --mise"]
 depends = ["bootstrap:dirs"]
 run = [
   "systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target",
-  "xdg-user-dirs-update",
   "tldr --update",
   "mise run bootstrap:age",
   "mise run bootstrap:podman",
@@ -18,20 +17,14 @@ run = [
 
 [tasks."bootstrap:dirs"]
 depends = ["bootstrap:install"]
-run = [
-  """
+run = ["""
     mkdir -p "$HOME/.cache" "$HOME/.config" \
       "$HOME/.local/share" "$HOME/.local/state" \
       "$HOME/media" "$HOME/media/documents" \
       "$HOME/media/videos" "$HOME/media/pictures" \
       "$HOME/media/music" "$HOME/downloads" \
       "$HOME/projects" "$HOME/media/games/saves/renpy"
-
-    rm -r "$HOME/Desktop" "$HOME/Documents" "$HOME/Downloads" \
-        "$HOME/Music" "$HOME/Pictures" "$HOME/Projects" \
-        "$HOME/Public" "$HOME/Templates" "$HOME/Videos"
-    """
-]
+    """]
 
 [tasks."bootstrap:age"]
 run = [

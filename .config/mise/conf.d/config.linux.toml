@@ -20,6 +20,11 @@ run = [
   "test -f ~/.config/secrets/age.txt || age-keygen -o ~/.config/secrets/age.txt",
 ]
 
+[bootstrap.services.tailscaled]
+enabled = true
+state = "running"
+on_change = "reload_or_restart"
+
 [dotfiles]
 "~/.gitconfig" = { source = "~/.dotfiles/.gitconfig" }
 

@@ -39,9 +39,11 @@
 "pacman:papirus-icon-theme" = "latest"
 "aur:plymouth-theme-connect-git" = "latest"
 
+"pacman:coolercontrold" = "latest"
 "pacman:coolercontrol" = "latest"
 "pacman:uwsm" = "latest"
 "pacman:tailscale" = "latest"
+"pacman:firefox" = "latest"
 "pacman:luciole" = "latest"
 "pacman:umbriel" = "latest"
 "pacman:noctalia" = "latest"
@@ -107,17 +109,17 @@ owner = "workstation"
 group = "workstation"
 mode = "0755"
 
+[bootstrap.directories."/home/workstation/media/games/saves/renpy"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
 [bootstrap.directories."/home/workstation/downloads"]
 owner = "workstation"
 group = "workstation"
 mode = "0755"
 
 [bootstrap.directories."/home/workstation/projects"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/media/games/saves/renpy"]
 owner = "workstation"
 group = "workstation"
 mode = "0755"

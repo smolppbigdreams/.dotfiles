@@ -61,6 +61,70 @@ owner = "root"
 group = "root"
 mode = "0755"
 
+[bootstrap.directories."/home/workstation/.cache"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/.config"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/.local/share"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/.local/state"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media/documents"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media/videos"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media/pictures"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media/music"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/downloads"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/projects"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media/games/saves/renpy"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+# ==========================================
+# Services
+# ==========================================
+
 [bootstrap.files."/etc/systemd/system/getty@tty1.service.d/override.conf"]
 owner = "root"
 group = "root"
@@ -70,10 +134,6 @@ content = """
 ExecStart=
 ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
 """
-
-# ==========================================
-# Services
-# ==========================================
 
 [bootstrap.linux.systemd.units.ludusavi-backup]
 type = "oneshot"

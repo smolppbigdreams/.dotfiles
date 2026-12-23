@@ -1,0 +1,73 @@
+[tasks.bootstrap]
+description = "Run common setup, then role-specific bootstrap"
+depends = ["bootstrap:common"]
+run = ["mise run bootstrap:env", "mise run bootstrap:unit"]
+
+[tasks."bootstrap:install"]
+run = ["mise install", "hk install --mise"]
+
+[tasks."bootstrap:common"]
+depends = ["bootstrap:dirs"]
+run = [
+  "systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target",
+  "xdg-user-dirs-update",
+  "tldr --update",
+  "mise run bootstrap:age",
+  "mise run bootstrap:podman",
+]
+
+[tasks."bootstrap:dirs"]
+depends = ["bootstrap:install"]
+run = [
+  """
+    mkdir -p "$HOME/.cache" "$HOME/.config" \
+      "$HOME/.local/share" "$HOME/.local/state" \
+      "$HOME/media" "$HOME/media/documents" \
+      "$HOME/media/videos" "$HOME/media/pictures" \
+      "$HOME/media/music" "$HOME/downloads" \
+      "$HOME/projects" "$HOME/media/games/saves/renpy"
+    """
+]
+
+[tasks."bootstrap:age"]
+run = [
+  "mise exec -- mkdir -p $HOME/.config/secrets",
+  "mise exec -- age-keygen -o ~/.config/secrets/age.txt",
+]
+
+[dotfiles]
+"~/.gitconfig" = { source = "~/.dotfiles/.gitconfig" }
+
+"~/.config/atuin" = { source = "~/.dotfiles/.config/atuin" }
+"~/.config/environment.d/10-common-vars.conf" = { source = "~/.dotfiles/.config/environment.d/10-common-vars.conf" }
+"~/.config/fish" = { source = "~/.dotfiles/.config/fish" }
+"~/.config/mise" = { source = "~/.dotfiles/.config/mise" }
+"~/.config/secrets" = { source = "~/.dotfiles/.config/secrets" }
+"~/.config/.sops.yaml" = { source = "~/.dotfiles/.config/.sops.yaml" }
+"~/.config/starship.toml" = { source = "~/.dotfiles/.config/starship.toml" }
+"~/.config/user-dirs.conf" = { source = "~/.dotfiles/.config/user-dirs.conf" }
+"~/.config/user-dirs.dirs" = { source = "~/.dotfiles/.config/user-dirs.dirs" }
+
+[env]
+_.file = { path = "~/.config/secrets/secrets.yaml", redact = true }
+_.path = [{ path = "~/.local/share/cargo/bin", position = "append" }]
+
+# Cache Variables
+MBX_CACHE_DIR = "~/.cache/mbx"
+PIP_CACHE_DIR = "~/.cache/pip"
+PYTHONPYCACHEPREFIX = "~/.cache/pycache"
+RUMDL_CACHE_DIR = "~/.cache/rumdl"
+RYL_CACHE_DIR = "~/.cache/ryl"
+UV_CACHE_DIR = "~/.cache/uv"
+
+# Config Variables
+NPM_CONFIG_USERCONFIG = "~/.config/npm/npmrc"
+PARALLEL_HOME = "~/.config/parallel"
+
+# Tool Variables
+CARGO_HOME = "~/.local/share/cargo"
+RUSTUP_HOME = "~/.local/share/rustup"
+
+[settings]
+lockfile_platforms = ["linux-x64"]
+sops.age_key_file = "~/.config/secrets/age.txt"

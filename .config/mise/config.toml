@@ -1,0 +1,58 @@
+[tools]
+age = "1.4.0"
+atuin = "18.26.0"
+aube = "2.11.3"
+bat = "0.27.0"
+betterleaks = "1.10.1"
+"cargo:ast-grep" = "0.51.3"
+"cargo:ouch" = "0.8.3"
+"cargo:pay-respects" = "latest"
+"cargo:watchexec-cli" = "2.9.0"
+croc = "11.7.2"
+dasel = "3.11.2"
+delta = "0.23.0"
+eza = "0.23.5"
+fzf = "0.75.0"
+hk = "2.15.0"
+hyperfine = "2.0.0"
+mold = "3.0.0"
+mr-boxington = "2.0.1"
+node = "26"
+podman = "6.2.1"
+python = "3.14"
+ripgrep = "16.0.0"
+rust = { version = "nightly-2026-12-08", components = [
+  "rustc-codegen-cranelift",
+], mr_boxington = true }
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+sops = "3.13.3"
+starship = "1.28.0"
+tealdeer = "1.9.1"
+tokei = "15.0.0"
+tombi = "1.11.4"
+uv = "0.13.13"
+zoxide = "0.11.0"
+fd = "10.5.2"
+
+[env]
+CARGO_PROFILE_DEV_CODEGEN_BACKEND = "cranelift"
+CARGO_TERM_COLOR = "always"
+CARGO_UNSTABLE_CODEGEN_BACKEND = "true"
+FZF_DEFAULT_COMMAND = "rg --files --follow --hidden --glob '!{.git/*}'"
+MANPAGER = "bat -plman"
+RUST_BACKTRACE = "1"
+RUSTFLAGS = "-C link-arg=-fuse-ld=mold -Zshare-generics=y"
+
+[settings]
+cargo.binstall_native = true
+download_cache = true
+experimental = true
+idiomatic_version_file_enable_tools = ["node"]
+lockfile = true
+sops.rops = false
+task.output = "interleave"
+task.quiet = true
+
+[task_config]
+includes = ["{{ config_root }}/.config/mise/tasks.toml"]

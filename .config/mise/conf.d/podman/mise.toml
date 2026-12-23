@@ -1,0 +1,74 @@
+[bootstrap.packages]
+"dnf:podman" = { version = "latest", env = "server" }
+"pacman:podman" = { version = "latest", env = "workstation" }
+
+[bootstrap.groups.podman]
+system = false
+
+[bootstrap.users.podman]
+group = "podman"
+create_home = true
+shell = "/bin/bash"
+comment = "rootless podman"
+
+[bootstrap.directories."/etc/containers"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/containers/registries.conf.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.directories."/etc/systemd/system/user@.service.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/containers/containers.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[engine]
+cgroup_manager = "systemd"
+cgroups = "enabled"
+
+[network]
+default_rootless_network_cmd = "pasta"
+"""
+
+[bootstrap.files."/etc/containers/registries.conf.d/10-unqualified-search-registries.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+unqualified-search-registries = ["docker.io"]
+"""
+
+[bootstrap.files."/etc/systemd/system/user@.service.d/delegate.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Service]
+Delegate=cpu cpuset io memory pids
+"""
+
+[tasks."bootstrap:podman"]
+run = """
+set -euo pipefail
+
+if ! grep -qE '^podman:' /etc/subuid 2>/dev/null; then
+  printf 'podman:100000:65536\n' >> /etc/subuid
+fi
+
+if ! grep -qE '^podman:' /etc/subgid 2>/dev/null; then
+  printf 'podman:100000:65536\n' >> /etc/subgid
+fi
+
+if command -v loginctl >/dev/null 2>&1 && [ ! -e /var/lib/systemd/linger/podman ]; then
+  loginctl enable-linger podman
+fi
+"""

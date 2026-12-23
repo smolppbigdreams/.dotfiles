@@ -1,0 +1,7 @@
+[include]
+files = [
+  "settings/animations.toml",
+  "settings/display.toml",
+  "settings/general.toml",
+  "settings/keybinds.toml",
+]

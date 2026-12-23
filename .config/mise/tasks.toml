@@ -1,0 +1,48 @@
+["check:secrets"]
+description = "Check secrets encryption"
+run = "[ \"$(sops filestatus .config/secrets/secrets.yaml | dasel -i json 'encrypted')\" = \"true\" ]"
+
+[clean]
+description = "Prune unused tool versions and clear cache"
+silent = true
+run = [
+  """
+    mise prune -y
+    mise cache prune
+    """
+]
+
+["lint"]
+description = "Lint and format codebase"
+run = "hk fix --all --no-fail-fast --stage"
+
+["lint:check"]
+description = "Check code linting"
+run = "hk check --all --no-fail-fast --stage"
+
+[pre-commit]
+description = "Pre-commit changes"
+run = [
+  "git add -A",
+  { task = "lint" },
+  "hk run pre-commit --stage",
+]
+
+["secrets:edit"]
+description = "Edit secrets"
+interactive = true
+silent = true
+env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
+run = "sops --config .config/.sops.yaml .config/secrets/secrets.yaml"
+
+["secrets:encrypt"]
+description = "Encrypt secrets"
+env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
+run = "sops --config .config/.sops.yaml encrypt -i .config/secrets/secrets.yaml"
+
+[upgrade]
+description = "Upgrade dependencies"
+run = [
+  "mise upgrade --bump --minimum-release-age 7d --yes",
+  "sudo dnf upgrade --refresh -y",
+]

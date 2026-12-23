@@ -1,0 +1,13 @@
+# ==========================================
+# Packages & Tools
+# ==========================================
+
+[bootstrap.packages]
+"pacman:openrgb" = "latest"
+
+# ==========================================
+# Tasks
+# ==========================================
+
+[tasks."bootstrap:unit"]
+run = ["tailscale up --auth-key='$TAILSCALE_DESKTOP_KEY'"]

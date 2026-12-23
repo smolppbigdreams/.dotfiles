@@ -1,0 +1,19 @@
+[output.DP-1]
+mode = "3440x1440@100"
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false
+
+[output.DP-2]
+mode = "2560x1440@144"
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false

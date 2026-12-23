@@ -1,0 +1,9 @@
+.config/mise/locks*
+miserc.local.toml
+*.local.toml
+
+*age.txt
+
+/target
+locks
+xdg-desktop-portal

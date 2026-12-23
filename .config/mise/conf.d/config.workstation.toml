@@ -1,0 +1,114 @@
+# ==========================================
+# Dotfiles
+# ==========================================
+
+[dotfiles]
+"~/.config/foot" = { source = "~/.dotfiles/.config/foot" }
+"~/.config/luciole" = { source = "~/.dotfiles/.config/luciole" }
+"~/.config/noctalia" = { source = "~/.dotfiles/.config/noctalia" }
+"~/.config/umbriel" = { source = "~/.dotfiles/.config/umbriel" }
+
+"~/.config/gtk-3.0" = { source = "~/.dotfiles/.config/gtk" }
+"~/.config/gtk-4.0" = { source = "~/.dotfiles/.config/gtk" }
+"~/.config/kdeglobals" = { source = "~/.dotfiles/.config/kdeglobals" }
+"~/.config/qt6ct" = { source = "~/.dotfiles/.config/qt6ct" }
+
+"~/.config/environment.d/20-workstation-vars.conf" = { source = "~/.dotfiles/.config/environment.d/20-workstation-vars.conf" }
+
+# ==========================================
+# Packages & Tools
+# ==========================================
+
+[bootstrap.packages]
+"pacman:appmenu-gtk-module" = "latest"
+"pacman:fuse2" = "latest"
+"pacman:libdbusmenu-glib" = "latest"
+"pacman:paru" = "latest"
+"pacman:moor" = "latest"
+"pacman:polkit" = "latest"
+
+"pacman:noto-fonts" = "latest"
+"pacman:noto-fonts-emoji" = "latest"
+"pacman:ttf-liberation" = "latest"
+"pacman:ttf-dejavu" = "latest"
+"pacman:ttf-nerd-fonts-symbols" = "latest"
+"pacman:ttf-jetbrains-mono-nerd" = "latest"
+"aur:otf-space-grotesk" = "latest"
+"pacman:hicolor-icon-theme" = "latest"
+"pacman:adwaita-icon-theme" = "latest"
+"pacman:papirus-icon-theme" = "latest"
+"aur:plymouth-theme-connect-git" = "latest"
+
+"pacman:coolercontrol" = "latest"
+"pacman:tailscale" = "latest"
+"pacman:luciole" = "latest"
+"pacman:umbriel" = "latest"
+"pacman:noctalia" = "latest"
+"aur:ludusavi" = "latest"
+"pacman:zed" = "latest"
+"pacman:cava" = "latest"
+"pacman:telegram-desktop" = "latest"
+"pacman:ouch" = "latest"
+"pacman:foot" = "latest"
+"pacman:foot-terminfo" = "latest"
+"pacman:cachyos-gaming-applications" = "latest"
+
+# ==========================================
+# Filesystem
+# ==========================================
+
+[bootstrap.directories."/etc/systemd/system/getty@tty1.service.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/system/getty@tty1.service.d/override.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
+"""
+
+# ==========================================
+# Services
+# ==========================================
+
+[bootstrap.services.greetd]
+scope = "system"
+state = "unchanged"
+enabled = true
+
+[bootstrap.linux.systemd.units.ludusavi-backup]
+type = "oneshot"
+exec_start = "/usr/bin/ludusavi backup --force --path %h/media/games/saves"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.ludusavi-backup-timer]
+on_calendar = "daily"
+persistent = true
+unit = "ludusavi-backup"
+
+# ==========================================
+# Firewall
+# ==========================================
+
+[bootstrap.linux.firewall]
+backend = "ufw"
+default_incoming = "deny"
+default_outgoing = "allow"
+allow_lockout = true
+
+# ==========================================
+# Tasks
+# ==========================================
+
+[tasks."bootstrap:env"]
+run = [
+  "systemctl set-default graphical.target",
+  "plymouth-set-default-theme -R connect",
+  "gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark",
+]

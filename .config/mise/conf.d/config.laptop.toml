@@ -1,0 +1,2 @@
+[tasks."bootstrap:unit"]
+run = ["tailscale up --auth-key='$TAILSCALE_LAPTOP_KEY'"]

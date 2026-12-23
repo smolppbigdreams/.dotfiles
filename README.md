@@ -14,7 +14,10 @@ After the dotfiles are downloaded, make the scripts executable:
 
 ```bash
 ufw --force enable
-sudo pacman -S --needed paru base-devel mise
+sudo cachyos-rate-mirrors
+sudo pacman -S --needed paru base-devel mise croc age
+
+sudo pacman -R croc
 
 cd ~/.config
 rm -r fish ~/.config/user-dirs.dirs

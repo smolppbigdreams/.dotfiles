@@ -142,6 +142,11 @@ ExecStart=
 ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
 """
 
+[bootstrap.services.coolercontrold]
+enabled = true
+state = "running"
+on_change = "reload_or_restart"
+
 [bootstrap.linux.systemd.units.ludusavi-backup]
 type = "oneshot"
 exec_start = "/usr/bin/ludusavi backup --force --path %h/media/games/saves"

@@ -67,6 +67,9 @@
 "Mod+Shift+8" = "window-move-to-workspace 8"
 "Mod+Shift+9" = "window-move-to-workspace 9"
 
+"Mod+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Ctrl+Left"  = "column-move-to-output-left"
+
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }

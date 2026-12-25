@@ -4,6 +4,7 @@
 
 [bootstrap.packages]
 "pacman:openrgb" = "latest"
+"aur:it87-dkms-git" = "latest"
 
 # ==========================================
 # Filesystem

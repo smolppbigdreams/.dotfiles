@@ -14,7 +14,7 @@
 	name = Björn
 [credential "https://github.com"]
 	helper = 
-	helper = !/home/workstation/.local/share/mise/installs/gh/2.96.0/gh_2.96.0_linux_amd64/bin/gh auth git-credential
+	helper = !/home/workstation/.local/share/mise/installs/gh/2.96.0/.mise-bins/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/home/workstation/.local/share/mise/installs/gh/2.96.0/gh_2.96.0_linux_amd64/bin/gh auth git-credential
+	helper = !/home/workstation/.local/share/mise/installs/gh/2.96.0/.mise-bins/gh auth git-credential

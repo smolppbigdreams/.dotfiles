@@ -8,7 +8,7 @@ group = "workstation"
 mode = "0644"
 content = """
 [output.eDP-1]
-mode = "2160x1440@60"
+mode = "2160x1440@60.001"
 hdr = "off"
 color_profile = "none"
 sdr_gamut = "native"

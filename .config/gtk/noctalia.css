@@ -61,7 +61,7 @@
 
 :root {
     --accent-color: #f7e9a8;
-    --accent-bg-color: #f7e9a8; 
+    --accent-bg-color: #f7e9a8;
     --accent-fg-color: #302c1e;
 
     --destructive-bg-color: #ed8296;
@@ -105,6 +105,6 @@
     --success-color: #b3b8ed;
     --success-bg-color: #444667;
     --success-fg-color: #b3b8ed;
-    
+
     --shade-color: rgba(0, 0, 0, 0.36);
 }

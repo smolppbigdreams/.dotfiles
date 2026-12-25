@@ -17,6 +17,9 @@ ufw --force enable
 sudo cachyos-rate-mirrors
 sudo pacman -S --needed paru base-devel mise croc age
 
+git config --global user.email bjorn.bryggman@gmail.com
+git config --global user.name Björn Bryggman
+
 rm -r ~/.config/fish ~/.config/user-dirs.dirs
 mkdir -p ~/.config/secrets
 age-keygen -o ~/.config/secrets/age.txt
@@ -39,8 +42,6 @@ echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise install
 gh auth setup-git
-gh auth status
-
 mise bootstrap
 
 umbriel outputs

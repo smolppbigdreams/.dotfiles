@@ -4,3 +4,35 @@
 
 [bootstrap.packages]
 "pacman:openrgb" = "latest"
+
+# ==========================================
+# Filesystem
+# ==========================================
+
+[bootstrap.files."/home/workstation/.dotfiles/.config/umbriel/settings/display.toml"]
+owner = "workstation"
+group = "workstation"
+mode = "0644"
+content = """
+[output.DP-4]
+mode = "2560x1440@143.998"
+focus_at_startup = false
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false
+
+[output.DP-5]
+mode = "3440x1440@100.000"
+focus_at_startup = true
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false
+"""

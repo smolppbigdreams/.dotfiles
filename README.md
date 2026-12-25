@@ -17,11 +17,16 @@ ufw --force enable
 sudo cachyos-rate-mirrors
 sudo pacman -S --needed paru base-devel mise croc age
 
-git clone https://github.com/smallppbigdreams/.dotfiles
+rm -r ~/.config/fish ~/.config/user-dirs.dirs
+mkdir -p ~/.config/secrets
+age-keygen -o ~/.config/secrets/age.txt
+croc send ~/.config/secrets/age.txt
 
-cd ~/.config
-rm -r fish ~/.config/user-dirs.dirs
-cd ~
+# add public key to .sops.yaml
+
+git clone https://github.com/smallppbigdreams/.dotfiles
+cd ~/.dotfiles
+sudo pacman -R croc alacritty age
 
 chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/base.sh \
@@ -32,19 +37,26 @@ chmod +x ~/dotfiles/scripts/install.sh \
 
 echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
+mise install
+gh auth setup-git
+gh auth status
+
 mise bootstrap
 
 umbriel outputs
-croc send ~/.config/secrets/age.txt
+# add display settings to config.desktop
+git fetch origin && git pull --ff-only
+
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 plymouth-set-default-theme -R connect
 
-sudo pacman -R croc alacritty
 tailscale up --auth-key='$TAILSCALE_DESKTOP_KEY'
 
 reboot
 
-git fetch origin && git pull --ff-only
+git add -A
+git commit -m "Describe change"
+git push
 ```
 
 Then initiate the automated installation script by running:

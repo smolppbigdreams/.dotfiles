@@ -1,3 +1,62 @@
+# ==========================================
+# Dotfiles
+# ==========================================
+
+[dotfiles]
+"~/.gitconfig" = { source = "~/.dotfiles/.gitconfig" }
+
+"~/.config/atuin" = { source = "~/.dotfiles/.config/atuin" }
+"~/.config/environment.d/10-common-vars.conf" = { source = "~/.dotfiles/.config/environment.d/10-common-vars.conf" }
+"~/.config/fish" = { source = "~/.dotfiles/.config/fish" }
+"~/.config/mise" = { source = "~/.dotfiles/.config/mise" }
+"~/.config/secrets/secrets.yaml" = { source = "~/.dotfiles/.config/secrets/secrets.yaml" }
+"~/.config/.sops.yaml" = { source = "~/.dotfiles/.config/.sops.yaml" }
+"~/.config/starship.toml" = { source = "~/.dotfiles/.config/starship.toml" }
+"~/.config/user-dirs.conf" = { source = "~/.dotfiles/.config/user-dirs.conf" }
+"~/.config/user-dirs.dirs" = { source = "~/.dotfiles/.config/user-dirs.dirs" }
+
+# ==========================================
+# Services
+# ==========================================
+
+[bootstrap.services.tailscaled]
+enabled = true
+state = "running"
+on_change = "reload_or_restart"
+
+# ==========================================
+# Environment Variables
+# ==========================================
+
+[env]
+_.file = { path = "~/.config/secrets/secrets.yaml", redact = true }
+_.path = [{ path = "~/.local/share/cargo/bin", position = "append" }]
+
+MBX_CACHE_DIR = "~/.cache/mbx"
+PIP_CACHE_DIR = "~/.cache/pip"
+PYTHONPYCACHEPREFIX = "~/.cache/pycache"
+RUMDL_CACHE_DIR = "~/.cache/rumdl"
+RYL_CACHE_DIR = "~/.cache/ryl"
+UV_CACHE_DIR = "~/.cache/uv"
+
+NPM_CONFIG_USERCONFIG = "~/.config/npm/npmrc"
+PARALLEL_HOME = "~/.config/parallel"
+
+CARGO_HOME = "~/.local/share/cargo"
+RUSTUP_HOME = "~/.local/share/rustup"
+
+# ==========================================
+# Settings
+# ==========================================
+
+[settings]
+lockfile_platforms = ["linux-x64"]
+sops.age_key_file = "~/.config/secrets/age.txt"
+
+# ==========================================
+# Tasks
+# ==========================================
+
 [tasks.bootstrap]
 description = "Run common setup, then role-specific bootstrap"
 depends = ["bootstrap:common"]
@@ -19,45 +78,3 @@ run = [
   "mkdir -p $HOME/.config/secrets",
   "test -f ~/.config/secrets/age.txt || age-keygen -o ~/.config/secrets/age.txt",
 ]
-
-[bootstrap.services.tailscaled]
-enabled = true
-state = "running"
-on_change = "reload_or_restart"
-
-[dotfiles]
-"~/.gitconfig" = { source = "~/.dotfiles/.gitconfig" }
-
-"~/.config/atuin" = { source = "~/.dotfiles/.config/atuin" }
-"~/.config/environment.d/10-common-vars.conf" = { source = "~/.dotfiles/.config/environment.d/10-common-vars.conf" }
-"~/.config/fish" = { source = "~/.dotfiles/.config/fish" }
-"~/.config/mise" = { source = "~/.dotfiles/.config/mise" }
-"~/.config/secrets/secrets.yaml" = { source = "~/.dotfiles/.config/secrets/secrets.yaml" }
-"~/.config/.sops.yaml" = { source = "~/.dotfiles/.config/.sops.yaml" }
-"~/.config/starship.toml" = { source = "~/.dotfiles/.config/starship.toml" }
-"~/.config/user-dirs.conf" = { source = "~/.dotfiles/.config/user-dirs.conf" }
-"~/.config/user-dirs.dirs" = { source = "~/.dotfiles/.config/user-dirs.dirs" }
-
-[env]
-_.file = { path = "~/.config/secrets/secrets.yaml", redact = true }
-_.path = [{ path = "~/.local/share/cargo/bin", position = "append" }]
-
-# Cache Variables
-MBX_CACHE_DIR = "~/.cache/mbx"
-PIP_CACHE_DIR = "~/.cache/pip"
-PYTHONPYCACHEPREFIX = "~/.cache/pycache"
-RUMDL_CACHE_DIR = "~/.cache/rumdl"
-RYL_CACHE_DIR = "~/.cache/ryl"
-UV_CACHE_DIR = "~/.cache/uv"
-
-# Config Variables
-NPM_CONFIG_USERCONFIG = "~/.config/npm/npmrc"
-PARALLEL_HOME = "~/.config/parallel"
-
-# Tool Variables
-CARGO_HOME = "~/.local/share/cargo"
-RUSTUP_HOME = "~/.local/share/rustup"
-
-[settings]
-lockfile_platforms = ["linux-x64"]
-sops.age_key_file = "~/.config/secrets/age.txt"

@@ -61,7 +61,7 @@ middle_click_paste = false
 client_window_drag = false
 
 [input.focus]
-follows_mouse = true
+follows_mouse = "always"
 hover_raises = true
 
 [input.keyboard]

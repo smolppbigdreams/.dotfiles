@@ -43,7 +43,6 @@
 "pacman:plymouth" = "latest"
 "aur:plymouth-theme-connect-git" = "latest"
 
-"pacman:meld" = "latest"
 "pacman:micro" = "latest"
 "pacman:coolercontrold" = "latest"
 "pacman:coolercontrol" = "latest"

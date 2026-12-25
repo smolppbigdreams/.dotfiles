@@ -5,3 +5,6 @@ files = [
   "settings/general.toml",
   "settings/keybinds.toml",
 ]
+
+[include.optional]
+files = ["noctalia.toml"]

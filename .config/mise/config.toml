@@ -22,7 +22,7 @@ mold = "3.1.0"
 mr-boxington = "2.5.1"
 node = "26"
 podman = "6.2.1"
-python = "3.15"
+python = "3.14"
 ripgrep = "16.0.0"
 rust = { version = "nightly-2026-12-26", components = [
   "rustc-codegen-cranelift",

@@ -43,6 +43,7 @@ chmod +x ~/dotfiles/scripts/install.sh \
 echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise install
+gh auth login -h github.com -p https -w
 gh auth setup-git
 mise bootstrap
 

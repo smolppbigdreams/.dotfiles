@@ -53,6 +53,8 @@
 "pacman:umbriel" = "latest"
 "pacman:noctalia" = "latest"
 "aur:ludusavi" = "latest"
+"aur:opentubex-bin" = "latest"
+"pacman:mpv" = "latest"
 "pacman:zed" = "latest"
 "pacman:cava" = "latest"
 "pacman:ouch" = "latest"

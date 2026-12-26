@@ -1,0 +1,5 @@
+schema_version = 1
+
+[browser]
+hidden_last = true
+show_hidden = true

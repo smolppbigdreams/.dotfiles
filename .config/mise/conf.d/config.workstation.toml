@@ -47,6 +47,7 @@
 "pacman:coolercontrold" = "latest"
 "pacman:coolercontrol" = "latest"
 "pacman:tailscale" = "latest"
+"pacman:mullvad-vpn-daemon" = "latest"
 "pacman:firefox" = "latest"
 "pacman:luciole" = "latest"
 "pacman:umbriel" = "latest"
@@ -177,3 +178,7 @@ run = [
   "systemctl set-default graphical.target",
   "gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark",
 ]
+
+[tasks.upgrade]
+description = "Upgrade dependencies"
+run = ["mise upgrade --bump --minimum-release-age 7d --yes", "sudo pacman -Syu"]

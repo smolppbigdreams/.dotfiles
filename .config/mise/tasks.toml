@@ -12,21 +12,38 @@ run = [
     """
 ]
 
-["lint"]
+[lint]
 description = "Lint and format codebase"
+dir = "{{cwd}}"
 run = "hk fix --all --no-fail-fast --stage"
 
 ["lint:check"]
 description = "Check code linting"
 run = "hk check --all --no-fail-fast --stage"
 
+[mullvad]
+description = "Setup Mullvad VPN"
+run = [
+  """
+    mullvad account login $MULLVAD_ACCOUNT_NUMBER
+    mullvad relay set multihop off
+    mullvad relay set location se
+    mullvad auto-connect set on
+    mullvad lockdown-mode set on
+    mullvad lan set allow
+    mullvad connect
+    """
+]
+
 [pre-commit]
 description = "Pre-commit changes"
-run = [
-  "git add -A",
-  { task = "lint" },
-  "hk run pre-commit --stage",
-]
+dir = "{{cwd}}"
+run = ["git add -A", { task = "lint" }, "hk run pre-commit --stage"]
+
+["secrets:decrypt"]
+description = "Encrypt secrets"
+env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
+run = "sops --config .config/.sops.yaml decrypt -i .config/secrets/secrets.yaml"
 
 ["secrets:edit"]
 description = "Edit secrets"
@@ -35,19 +52,7 @@ silent = true
 env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
 run = "sops --config .config/.sops.yaml .config/secrets/secrets.yaml"
 
-["secrets:decrypt"]
-description = "Encrypt secrets"
-env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
-run = "sops --config .config/.sops.yaml decrypt -i .config/secrets/secrets.yaml"
-
 ["secrets:encrypt"]
 description = "Encrypt secrets"
 env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
 run = "sops --config .config/.sops.yaml encrypt -i .config/secrets/secrets.yaml"
-
-[upgrade]
-description = "Upgrade dependencies"
-run = [
-  "mise upgrade --bump --minimum-release-age 7d --yes",
-  "sudo dnf upgrade --refresh -y",
-]

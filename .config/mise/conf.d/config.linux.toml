@@ -24,6 +24,11 @@ enabled = true
 state = "running"
 on_change = "reload_or_restart"
 
+[bootstrap.services.mullvad-daemon]
+enabled = true
+state = "running"
+on_change = "reload_or_restart"
+
 # ==========================================
 # Environment Variables
 # ==========================================

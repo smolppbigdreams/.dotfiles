@@ -12,15 +12,6 @@ run = [
     """
 ]
 
-[lint]
-description = "Lint and format codebase"
-dir = "{{cwd}}"
-run = "hk fix --all --no-fail-fast --stage"
-
-["lint:check"]
-description = "Check code linting"
-run = "hk check --all --no-fail-fast --stage"
-
 [mullvad]
 description = "Setup Mullvad VPN"
 run = [
@@ -36,9 +27,9 @@ run = [
 ]
 
 [pre-commit]
-description = "Pre-commit changes"
-dir = "{{cwd}}"
-run = ["git add -A", { task = "lint" }, "hk run pre-commit --stage"]
+description = "Pre-commit codebase changes"
+dir = "{{ env.HOME }}/.dotfiles"
+run = ["git add -A", "hk fix --all --no-fail-fast --stage", "hk run pre-commit --stage"]
 
 ["secrets:decrypt"]
 description = "Encrypt secrets"
@@ -56,3 +47,7 @@ run = "sops --config .config/.sops.yaml .config/secrets/secrets.yaml"
 description = "Encrypt secrets"
 env = { SOPS_AGE_KEY_FILE = "$HOME/.config/secrets/age.txt" }
 run = "sops --config .config/.sops.yaml encrypt -i .config/secrets/secrets.yaml"
+
+[upgrade]
+description = "Upgrade dependencies"
+run = ["mise upgrade --bump --minimum-release-age 7d --yes"]

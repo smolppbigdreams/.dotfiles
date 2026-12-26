@@ -3,7 +3,7 @@ import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtin
 
 local linters: Mapping<String, Step> = new {
   ["betterleaks"] = (Builtins.betterleaks) {
-    check = "betterleaks dir --redact --no-banner --log-level error {{files}}"
+    check = "betterleaks fs --redact --no-banner --log-level error -- {{files}}"
   }
   ["byte-order-marker"] = Builtins.byte_order_marker
   ["check-added-large-files"] = Builtins.check_added_large_files

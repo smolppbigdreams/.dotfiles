@@ -13,6 +13,8 @@ Once the minimal install is completed and you've booted into the terminal, downl
 After the dotfiles are downloaded, make the scripts executable:
 
 ```bash
+sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
 ufw --force enable
 sudo cachyos-rate-mirrors
 sudo pacman -S --needed paru base-devel mise croc age

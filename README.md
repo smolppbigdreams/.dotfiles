@@ -13,6 +13,10 @@ Once the minimal install is completed and you've booted into the terminal, downl
 After the dotfiles are downloaded, make the scripts executable:
 
 ```bash
+rm /etc/systemd/system/getty@tty1.service.d/override.conf
+rmdir /etc/systemd/system/getty@tty1.service.d 2>/dev/null
+systemctl daemon-reload
+
 sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
 
 ufw --force enable

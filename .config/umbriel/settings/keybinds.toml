@@ -1,9 +1,10 @@
 [keybinds]
-"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Return" = { action = "spawn footclient -N", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Escape" = { action = "window-close", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn firefox", repeat = false }
 
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }

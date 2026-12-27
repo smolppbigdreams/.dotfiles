@@ -7,6 +7,7 @@
 "~/.config/luciole" = { source = "~/.dotfiles/.config/luciole" }
 "~/.config/noctalia" = { source = "~/.dotfiles/.config/noctalia" }
 "~/.config/umbriel" = { source = "~/.dotfiles/.config/umbriel" }
+"~/.config/zed" = { source = "~/.dotfiles/.config/zed" }
 
 "~/.config/gtk-3.0" = { source = "~/.dotfiles/.config/gtk" }
 "~/.config/gtk-4.0" = { source = "~/.dotfiles/.config/gtk" }
@@ -51,25 +52,41 @@
 "pacman:firefox" = "latest"
 "pacman:luciole" = "latest"
 "pacman:umbriel" = "latest"
+"pacman:noctalia-greeter" = "latest"
 "pacman:noctalia" = "latest"
-"aur:ludusavi" = "latest"
-"aur:opentubex-bin" = "latest"
 "pacman:mpv" = "latest"
+"pacman:imagemagick" = "latest"
 "pacman:zed" = "latest"
 "pacman:cava" = "latest"
 "pacman:ouch" = "latest"
 "pacman:foot" = "latest"
 "pacman:foot-terminfo" = "latest"
 "pacman:cachyos-gaming-applications" = "latest"
+"aur:jan" = "latest"
+"aur:ludusavi" = "latest"
+"aur:opentubex-bin" = "latest"
+"aur:bookokrat-bin" = "latest"
 
 # ==========================================
 # Filesystem
 # ==========================================
 
-[bootstrap.directories."/etc/systemd/system/getty@tty1.service.d"]
+[bootstrap.files."/etc/greetd/config.toml"]
 owner = "root"
 group = "root"
-mode = "0755"
+mode = "0644"
+content = """
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter"
+user = "greeter"
+
+[initial_session]
+command = "/usr/bin/start-umbriel"
+user = "workstation"
+"""
 
 [bootstrap.directories."/home/workstation/.cache"]
 owner = "workstation"
@@ -135,15 +152,18 @@ mode = "0755"
 # Services
 # ==========================================
 
-[bootstrap.files."/etc/systemd/system/getty@tty1.service.d/override.conf"]
-owner = "root"
-group = "root"
-mode = "0644"
-content = """
-[Service]
-ExecStart=
-ExecStart=-/usr/bin/agetty --autologin workstation --noclear %I $TERM
-"""
+[bootstrap.services."getty@tty1.service"]
+enabled = false
+state = "stopped"
+
+[bootstrap.services.greetd]
+enabled = true
+state = "running"
+
+[bootstrap.services."foot-server.socket"]
+enabled = true
+scope = "user"
+state = "running"
 
 [bootstrap.services.coolercontrold]
 enabled = true
@@ -175,7 +195,8 @@ allow_lockout = true
 # Tasks
 # ==========================================
 
-[tasks."bootstrap:env"]
+[tasks."bootstrap:workstation"]
+depends = ["bootstrap:podman"]
 run = [
   "systemctl set-default graphical.target",
   "gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark",

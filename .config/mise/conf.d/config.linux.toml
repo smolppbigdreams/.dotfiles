@@ -65,20 +65,13 @@ sops.age_key_file = "{{ env.HOME }}/.config/secrets/age.txt"
 # ==========================================
 
 [tasks.bootstrap]
-description = "Run common -> environment-specific setup"
-depends = ["bootstrap:common"]
+depends = ["bootstrap:linux"]
 dir = "{{ env.HOME }}/.dotfiles"
-run = ["mise run bootstrap:env"]
+run = ["hk install --mise"]
 
-[tasks."bootstrap:install"]
-dir = "{{ env.HOME }}/.dotfiles"
-run = ["mise install", "hk install --mise"]
-
-[tasks."bootstrap:common"]
-run = ["tldr --update", "mise run bootstrap:age", "mise run bootstrap:podman"]
-
-[tasks."bootstrap:age"]
+[tasks."bootstrap:linux"]
 run = [
+  "tldr --update",
   "mkdir -p $HOME/.config/secrets",
   "test -f $HOME/.config/secrets/age.txt || age-keygen -o $HOME/.config/secrets/age.txt",
 ]

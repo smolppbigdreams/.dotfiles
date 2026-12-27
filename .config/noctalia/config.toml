@@ -1,2 +1,147 @@
+[audio]
+enable_overdrive = true
+spectrum_frame_rate = 144
+
+[bar.default]
+center = ["media", "audio_visualizer"]
+end = ["group:g3", "group:g2"]
+radius = 4
+start = ["group:g1", "group:g4", "workspaces"]
+widget_spacing = 5
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border = ""
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g2"
+members = ["network", "bluetooth", "volume", "brightness", "battery"]
+opacity = 1.0
+padding = 6.0
+radius = 4.0
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g3"
+members = ["clock", "notifications", "clipboard"]
+opacity = 1.0
+padding = 6.0
+radius = 4.0
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = ["launcher", "tray"]
+opacity = 1.0
+padding = 6.0
+radius = 4.0
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g4"
+members = ["wallpaper", "wallhaven"]
+opacity = 1.0
+padding = 6.0
+radius = 4.0
+
+[control_center]
+hidden_tabs = ["screen-time"]
+
+[control_center.calendar]
+show_events_card = false
+
+[location]
+auto_locate = false
+address = "Stockholm, Sweden"
+
+[plugins]
+enabled = ["noctalia/wallhaven"]
+
 [shell]
+font_family = "Space Grotesk"
 polkit_agent = true
+password_style = "random"
+umbriel_audio_provider_enabled = true
+
+[shell.launcher]
+default_view = "pinned"
+pinned = [
+  "dev.noctalia.luciole",
+  "dev.zed.Zed",
+  "Jan",
+  "opentubex",
+  "steam",
+  "com.mtkennerly.ludusavi",
+  "org.coolercontrol.CoolerControl",
+]
+
+[shell.panel]
+wallpaper_show_names = false
+
+[theme]
+builtin = "Kanagawa"
+community_palette = "Ayu Green"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+builtin_ids = [
+  "cava",
+  "foot",
+  "gtk3",
+  "gtk4",
+  "kcolorscheme",
+  "luciole",
+  "qt",
+  "umbriel",
+]
+community_ids = [
+  "micro",
+  "zed",
+  "heroiclauncher",
+  "steam",
+  "fastfetch",
+  "cachyos-pi",
+  "papirus-icons",
+  "bat",
+  "eza",
+  "fzf",
+  "starship",
+]
+
+[wallpaper]
+directory = "/home/workstation/media/pictures/wallpapers"
+
+[wallpaper.automation]
+enabled = true
+
+[widget.media]
+album_art_only = true
+circular_album_art = true
+hide_artist = true
+hide_when_idle = true
+hide_when_no_media = true
+rotate_album_art = true
+
+[widget.network]
+show_vpn_label = true
+
+[widget.tray]
+drawer = true
+
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"

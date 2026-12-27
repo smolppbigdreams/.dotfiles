@@ -1,9 +1,5 @@
 set fish_greeting
 
-if status is-login; and status is-interactive; and test -z "$DISPLAY"; and test (tty) = "/dev/tty1"
-    exec start-umbriel
-end
-
 if systemctl --user is-active --quiet 2>/dev/null
     for line in (systemctl --user show-environment 2>/dev/null)
         set -l parts (string split -m 1 '=' -- $line)
@@ -25,7 +21,7 @@ if status is-interactive
     zoxide init fish | source
 
     alias fzf 'fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"'
-    alias ls 'eza --tree --icons=auto --group-directories-first'
+    alias ls 'eza --icons=auto --group-directories-first'
     alias ..='cd ..'
     alias ...='cd ../..'
     alias ....='cd ../../..'

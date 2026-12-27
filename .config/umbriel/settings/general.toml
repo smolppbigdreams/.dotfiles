@@ -65,7 +65,7 @@ follows_mouse = "always"
 hover_raises = true
 
 [input.keyboard]
-layout = "se,us"
+layout = "us,se"
 variant = ","
 options = "grp:alt_shift_toggle"
 model = ""
@@ -86,6 +86,8 @@ tap = true
 # ==========================================
 [layout]
 mode = "scrolling"
+gap = 8
+extent_presets = [0.25, 0.333, 0.5]
 
 [layout.dwindle]
 preserve_split = false
@@ -98,7 +100,7 @@ new_on_top = true
 new_becomes_master = false
 
 [layout.scrolling]
-default_extent_fraction = 0.5
+default_extent_fraction = 0.25
 center_underfull_strip = true
 center_focused = "never"
 center_on_overview_select = true

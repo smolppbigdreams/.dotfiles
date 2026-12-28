@@ -15,6 +15,8 @@
 "~/.config/user-dirs.conf" = { source = "~/.dotfiles/.config/user-dirs.conf" }
 "~/.config/user-dirs.dirs" = { source = "~/.dotfiles/.config/user-dirs.dirs" }
 
+"~/.config/transmission-daemon/remove-seeded.sh" = { source = "~/.dotfiles/.config/transmission-daemon/remove-seeded.sh" }
+
 # ==========================================
 # Services
 # ==========================================

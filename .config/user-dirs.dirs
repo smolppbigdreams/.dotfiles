@@ -3,8 +3,8 @@ XDG_PUBLICSHARE_DIR="$HOME"
 XDG_TEMPLATES_DIR="$HOME"
 
 XDG_DOCUMENTS_DIR="$HOME/media/documents"
-XDG_MUSIC_DIR="$HOME/media/music"
-XDG_PICTURES_DIR="$HOME/media/pictures"
+XDG_MUSIC_DIR="$HOME/media/audio"
+XDG_PICTURES_DIR="$HOME/media/images"
 XDG_VIDEOS_DIR="$HOME/media/videos"
 
 XDG_DOWNLOAD_DIR="$HOME/downloads"

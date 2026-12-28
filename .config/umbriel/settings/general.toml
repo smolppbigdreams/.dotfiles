@@ -100,7 +100,7 @@ new_on_top = true
 new_becomes_master = false
 
 [layout.scrolling]
-default_extent_fraction = 0.25
+default_extent_fraction = 0.333
 center_underfull_strip = true
 center_focused = "never"
 center_on_overview_select = true

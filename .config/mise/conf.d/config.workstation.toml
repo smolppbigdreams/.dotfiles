@@ -15,6 +15,9 @@
 "~/.config/qt6ct" = { source = "~/.dotfiles/.config/qt6ct" }
 
 "~/.config/environment.d/20-workstation-vars.conf" = { source = "~/.dotfiles/.config/environment.d/20-workstation-vars.conf" }
+"~/.config/transmission-daemon/settings.json" = { source = "~/.dotfiles/.config/transmission-daemon/workstation.json" }
+"~/.config/transmission-daemon/notify-added.sh" = { source = "~/.dotfiles/.config/transmission-daemon/notify-added.sh" }
+"~/.config/transmission-daemon/notify-done.sh" = { source = "~/.dotfiles/.config/transmission-daemon/notify-done.sh" }
 
 # ==========================================
 # Packages & Tools
@@ -30,6 +33,7 @@
 "pacman:hwinfo" = "latest"
 "pacman:wget" = "latest"
 "pacman:glances" = "latest"
+"pacman:xdg-user-dirs" = "latest"
 
 "pacman:noto-fonts" = "latest"
 "pacman:noto-fonts-emoji" = "latest"
@@ -45,6 +49,7 @@
 "aur:plymouth-theme-connect-git" = "latest"
 
 "pacman:micro" = "latest"
+"pacman:transmission-cli" = "latest"
 "pacman:coolercontrold" = "latest"
 "pacman:coolercontrol" = "latest"
 "pacman:tailscale" = "latest"
@@ -70,6 +75,15 @@
 # ==========================================
 # Filesystem
 # ==========================================
+
+[bootstrap.files."/etc/systemd/system/transmission-daemon.service.d/user.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Service]
+User=workstation
+"""
 
 [bootstrap.files."/etc/greetd/config.toml"]
 owner = "root"
@@ -113,26 +127,6 @@ owner = "workstation"
 group = "workstation"
 mode = "0755"
 
-[bootstrap.directories."/home/workstation/media/documents"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/media/videos"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/media/pictures"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/media/music"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
 [bootstrap.directories."/home/workstation/media/games/saves/renpy"]
 owner = "workstation"
 group = "workstation"
@@ -163,6 +157,10 @@ state = "running"
 [bootstrap.services."foot-server.socket"]
 enabled = true
 scope = "user"
+state = "running"
+
+[bootstrap.services.transmission-daemon]
+enabled = true
 state = "running"
 
 [bootstrap.services.coolercontrold]

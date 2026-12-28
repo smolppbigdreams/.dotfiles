@@ -9,6 +9,7 @@ run = [
   """
     mise prune -y
     mise cache prune
+    transmission-remote -t all --remove
     """
 ]
 
@@ -29,7 +30,11 @@ run = [
 [pre-commit]
 description = "Pre-commit codebase changes"
 dir = "{{ env.HOME }}/.dotfiles"
-run = ["git add -A", "hk fix --all --no-fail-fast --stage", "hk run pre-commit --stage"]
+run = [
+  "git add -A",
+  "hk fix --all --no-fail-fast --stage",
+  "hk run pre-commit --stage",
+]
 
 ["secrets:decrypt"]
 description = "Encrypt secrets"

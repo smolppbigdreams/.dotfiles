@@ -1,5 +1,16 @@
 # Installation Guide
 
+## TODO
+
+udev rule (sudo hdparm -y / -z /dev/sda)
+
+set up 1 TB harddrive (videos, pictures, audio)
+set up 500 GB SATA SSD (games)
+
+test fans
+
+##
+
 This guide walks through setting up a fresh Fedora installation.
 
 It assumes that the user has downloaded the 'Fedora Everything NetInstall' ISO and is now booting into the new build.
@@ -13,11 +24,14 @@ Once the minimal install is completed and you've booted into the terminal, downl
 After the dotfiles are downloaded, make the scripts executable:
 
 ```bash
+# music -> audio, pictures -> images
+xdg-user-dirs-update
+
 rm /etc/systemd/system/getty@tty1.service.d/override.conf
 rmdir /etc/systemd/system/getty@tty1.service.d 2>/dev/null
 systemctl daemon-reload
 
-sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+sudo noctalia-greeter passwordless-sync enable workstation
 
 ufw --force enable
 sudo cachyos-rate-mirrors

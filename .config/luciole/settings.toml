@@ -2,6 +2,6 @@ schema_version = 1
 
 [browser]
 hidden_last = true
-show_hidden = true
+show_preview = false
 show_sidebar = true
 view_mode = "grid"

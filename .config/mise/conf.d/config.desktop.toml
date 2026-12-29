@@ -62,35 +62,11 @@ group = "root"
 mode = "0644"
 content = """
 START_HD_IDLE=true
-HD_IDLE_OPTS="-i 0 -c ata -s 1 -a /dev/disk/by-id/ata-WDC_WD10EZEX-00BN5A0_WD-WCC3F7NJHVLE -i 120"
+HD_IDLE_OPTS="-i 0 -c ata -s 1 -a /dev/disk/by-id/ata-WDC_WD10EZEX-00BN5A0_WD-WCC3F7NJHVLE -i 30"
 """
 notify = ["hd-idle"]
-
-[bootstrap.files."/etc/systemd/system/hdd-sleep.service"]
-owner = "root"
-group = "root"
-mode = "0644"
-content = """
-[Unit]
-Description=Put cold storage HDD into standby after boot
-After=multi-user.target
-
-[Service]
-Type=oneshot
-ExecStartPre=/usr/bin/sync
-ExecStart=/usr/bin/hdparm -q -y /dev/disk/by-id/ata-WDC_WD10EZEX-00BN5A0_WD-WCC3F7NJHVLE
-
-[Install]
-WantedBy=multi-user.target
-"""
-notify = ["hdd-sleep"]
 
 [bootstrap.services.hd-idle]
 enabled = true
 state = "running"
-on_change = "restart"
-
-[bootstrap.services.hdd-sleep]
-enabled = true
-state = "unchanged"
 on_change = "restart"

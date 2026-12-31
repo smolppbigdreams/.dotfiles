@@ -24,6 +24,8 @@ Once the minimal install is completed and you've booted into the terminal, downl
 After the dotfiles are downloaded, make the scripts executable:
 
 ```bash
+sudo tailscale set --ssh
+python3 -m pip install -U "yt-dlp[default]" PyGObject psutil
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 # music -> audio, pictures -> images

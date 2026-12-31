@@ -33,6 +33,11 @@ owner = "workstation"
 group = "workstation"
 mode = "0755"
 
+[bootstrap.directories."/home/workstation/media/images/screenshots"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
 [bootstrap.directories."/home/workstation/media/audio"]
 owner = "workstation"
 group = "workstation"

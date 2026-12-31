@@ -1,0 +1,24 @@
+# ==========================================
+# Packages & Tools
+# ==========================================
+
+[bootstrap.packages]
+"pacman:appmenu-gtk-module" = "latest"
+"pacman:fuse2" = "latest"
+"pacman:libdbusmenu-glib" = "latest"
+"pacman:paru" = "latest"
+"pacman:moor" = "latest"
+"pacman:polkit" = "latest"
+"pacman:hwinfo" = "latest"
+"pacman:wget" = "latest"
+"pacman:glances" = "latest"
+"pacman:xdg-user-dirs" = "latest"
+"pacman:sbctl" = "latest"
+"pacman:tpm2-tss" = "latest"
+"pacman:flatpak" = "latest"
+"pacman:libsecret" = "latest"
+"pacman:oo7" = "latest"
+"pacman:rsync" = "latest"
+"pacman:seahorse" = "latest"
+
+"apt:mosh" = "latest"

@@ -64,6 +64,9 @@ hidden_tabs = ["screen-time"]
 [control_center.calendar]
 show_events_card = false
 
+[hooks]
+started = "flectar-mail --background"
+
 [location]
 auto_locate = false
 address = "Stockholm, Sweden"
@@ -91,6 +94,13 @@ pinned = [
 
 [shell.panel]
 wallpaper_show_names = false
+
+[shell.screenshot]
+directory = "/home/workstation/media/images/screenshots"
+format = "jxl"
+quality = 90
+save_to_file = true
+copy_to_clipboard = true
 
 [theme]
 builtin = "Kanagawa"

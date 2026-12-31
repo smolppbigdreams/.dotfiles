@@ -25,13 +25,13 @@ url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
 provenance = "github-attestations"
 
 [[tools.aube]]
-version = "2.13.0"
+version = "2.14.0"
 backend = "packslip:github.com/aubepkg/aube"
-specifiers = ["2.13.0"]
+specifiers = ["2.14.0"]
 
 [tools.aube."platforms.linux-x64"]
-checksum = "sha256:21ecf3d7173ba4b6cd212a1052f964d909c73f3d78046a0cb4219a99db514ea2"
-url = "https://github.com/aubepkg/aube/releases/download/v2.13.0/aube-v2.13.0-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:a787d6052d1c3aed92a53de2052c37dbd9c69bb5e6f0bb30c797be27377ec0b3"
+url = "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/aubepkg/aube/.github/workflows/release.yml"
 repository_ids = { repository = "1214542327" }
 
@@ -73,9 +73,9 @@ backend = "cargo:pay-respects"
 specifiers = ["latest"]
 
 [[tools."cargo:watchexec-cli"]]
-version = "2.9.1"
+version = "2.10.0"
 backend = "cargo:watchexec-cli"
-specifiers = ["2.9.1"]
+specifiers = ["2.10.0"]
 
 [[tools.croc]]
 version = "11.7.5"
@@ -98,14 +98,14 @@ url = "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_linux_
 url_api = "https://api.github.com/repos/TomWright/dasel/releases/assets/867749860"
 
 [[tools.delta]]
-version = "0.25.0"
+version = "0.26.3"
 backend = "aqua:dandavison/delta"
-specifiers = ["0.25.0"]
+specifiers = ["0.26.3"]
 
 [tools.delta."platforms.linux-x64"]
-checksum = "sha256:a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752"
-url = "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/901655507"
+checksum = "sha256:ed6731aac082ff1007f884aba210a71a846bd2b94e31ddba6d2f7ead9008b916"
+url = "https://github.com/dandavison/delta/releases/download/0.26.3/delta-0.26.3-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/969947457"
 
 [[tools.duf]]
 version = "0.9.1"
@@ -141,14 +141,14 @@ url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719976301"
 provenance = "github-attestations"
 
 [[tools.fzf]]
-version = "0.76.0"
+version = "0.77.0"
 backend = "aqua:junegunn/fzf"
-specifiers = ["0.76.0"]
+specifiers = ["0.77.0"]
 
 [tools.fzf."platforms.linux-x64"]
-checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
-url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
+checksum = "sha256:20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831"
+url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283448"
 
 [[tools.gh]]
 version = "2.108.0"
@@ -162,13 +162,13 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606262"
 provenance = "github-attestations"
 
 [[tools.hk]]
-version = "2.18.0"
+version = "2.19.0"
 backend = "packslip:github.com/jdx/hk"
-specifiers = ["2.18.0"]
+specifiers = ["2.19.0"]
 
 [tools.hk."platforms.linux-x64"]
-checksum = "sha256:f9e7474101c07082c5c2f527a133099429d744fe82d8cc5f61f58e5e1095e6dd"
-url = "https://github.com/jdx/hk/releases/download/v2.18.0/hk-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:3ce40379a3889c7b8459dc68d6f266619c92367c277564543511fe1ae0dc7e07"
+url = "https://github.com/jdx/hk/releases/download/v2.19.0/hk-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
@@ -194,13 +194,13 @@ url = "https://github.com/rui314/mold/releases/download/v3.1.0/mold-3.1.0-x86_64
 url_api = "https://api.github.com/repos/rui314/mold/releases/assets/932320125"
 
 [[tools.mr-boxington]]
-version = "2.5.1"
+version = "2.7.1"
 backend = "packslip:github.com/jdx/mr-boxington"
-specifiers = ["2.5.1"]
+specifiers = ["2.7.1"]
 
 [tools.mr-boxington."platforms.linux-x64"]
-checksum = "sha256:c5251eafab3ca19d00d87649a7948b38365a346b7531930b1b47ed9abf416f4b"
-url = "https://github.com/jdx/mr-boxington/releases/download/v2.5.1/mbx-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:9449f751337574165d57aed7d7934ce859d1e5425232c3672f35a84a0cf6009f"
+url = "https://github.com/jdx/mr-boxington/releases/download/v2.7.1/mbx-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/mr-boxington/.github/workflows/release.yml"
 repository_ids = { repository = "1340721957" }
 
@@ -246,9 +246,9 @@ url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/78073
 provenance = "github-attestations"
 
 [[tools.rust]]
-version = "nightly-2026-12-26"
+version = "nightly-2026-12-31"
 backend = "core:rust"
-specifiers = ["nightly-2026-12-26"]
+specifiers = ["nightly-2026-12-31"]
 
 [tools.rust.options]
 components = "rustc-codegen-cranelift"
@@ -313,14 +313,14 @@ backend = "cargo:tokei"
 specifiers = ["15.0.0"]
 
 [[tools.tombi]]
-version = "1.12.6"
+version = "1.12.11"
 backend = "aqua:tombi-toml/tombi"
-specifiers = ["1.12.6"]
+specifiers = ["1.12.11"]
 
 [tools.tombi."platforms.linux-x64"]
-checksum = "sha256:5448404fc0e09107037bd8ad5e2e25a5ffdccd0a4f1c1480b48d6b4d16bc3c9c"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937644357"
+checksum = "sha256:526c5f97d356a40d0d242b9c8c967065918f8a9d62a2a88285ca68052a51a2a3"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/963102808"
 provenance = "github-attestations"
 
 [[tools.uv]]

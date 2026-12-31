@@ -3,6 +3,8 @@
 # ==========================================
 
 [dotfiles]
+"~/.cargo/config.toml" = { source = "~/.dotfiles/.cargo/config.toml" }
+
 "~/.config/foot" = { source = "~/.dotfiles/.config/foot" }
 "~/.config/luciole" = { source = "~/.dotfiles/.config/luciole" }
 "~/.config/noctalia" = { source = "~/.dotfiles/.config/noctalia" }
@@ -35,9 +37,14 @@
 "pacman:glances" = "latest"
 "pacman:xdg-user-dirs" = "latest"
 "pacman:sbctl" = "latest"
-"pacman:efibootmgr" = "latest"
-"pacman:mokutil" = "latest"
+"pacman:tpm2-tss" = "latest"
 "pacman:flatpak" = "latest"
+"pacman:libsecret" = "latest"
+"pacman:oo7" = "latest"
+"pacman:rsync" = "latest"
+"pacman:nmap" = "latest"
+"pacman:mosh" = "latest"
+"pacman:seahorse" = "latest"
 
 "pacman:noto-fonts" = "latest"
 "pacman:noto-fonts-emoji" = "latest"
@@ -49,8 +56,6 @@
 "pacman:hicolor-icon-theme" = "latest"
 "pacman:adwaita-icon-theme" = "latest"
 "pacman:papirus-icon-theme" = "latest"
-"pacman:plymouth" = "latest"
-"aur:plymouth-theme-connect-git" = "latest"
 
 "pacman:micro" = "latest"
 "pacman:transmission-cli" = "latest"
@@ -64,21 +69,44 @@
 "pacman:noctalia-greeter" = "latest"
 "pacman:noctalia" = "latest"
 "pacman:mpv" = "latest"
+"pacman:yt-dlp" = "latest"
 "pacman:imagemagick" = "latest"
 "pacman:zed" = "latest"
 "pacman:cava" = "latest"
 "pacman:ouch" = "latest"
+"pacman:zellij" = "latest"
 "pacman:foot" = "latest"
 "pacman:foot-terminfo" = "latest"
 "pacman:cachyos-gaming-applications" = "latest"
+"aur:sonora-bin" = "latest"
 "aur:jan" = "latest"
 "aur:ludusavi" = "latest"
 "aur:opentubex-bin" = "latest"
 "aur:bookokrat-bin" = "latest"
+"aur:mangodisk-bin" = "latest"
+"aur:nectarlink-bin" = "latest"
+"aur:flectar-mail-bin" = "latest"
 
 # ==========================================
 # Filesystem
 # ==========================================
+
+[bootstrap.files."/home/workstation/.config/autostart/com.flectar.mail.desktop"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+content = ""
+
+[bootstrap.files."/usr/share/xdg-desktop-portal/umbriel-portals.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[preferred]
+default=umbriel;gtk
+org.freedesktop.impl.portal.FileChooser=luciole;gtk
+org.freedesktop.impl.portal.Secret=oo7-portal
+"""
 
 [bootstrap.files."/etc/systemd/system/transmission-daemon.service.d/user.conf"]
 owner = "root"
@@ -87,6 +115,53 @@ mode = "0644"
 content = """
 [Service]
 User=workstation
+"""
+
+[bootstrap.files."/etc/nftables.d/mullvad-tailscale.nft"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+table inet mullvad_tailscale
+delete table inet mullvad_tailscale
+table inet mullvad_tailscale {
+    chain prerouting {
+        type filter hook prerouting priority mangle; policy accept;
+        iifname "tailscale0" ip saddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+    }
+    chain output {
+        type route hook output priority mangle; policy accept;
+        ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+    }
+    chain output_fix {
+        type filter hook output priority -10; policy accept;
+        ip daddr 100.64.0.0/10 ct mark set 0x00000f41
+    }
+}
+"""
+
+[bootstrap.files."/etc/systemd/system/mullvad-tailscale-nft.service"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Unit]
+Description=Allow Tailscale (100.64.0.0/10) to bypass Mullvad VPN
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nft -f /etc/nftables.d/mullvad-tailscale.nft
+ExecStartPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
+ExecStartPost=/usr/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 5205
+ExecStop=/usr/bin/nft delete table inet mullvad_tailscale
+ExecStopPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
+
+[Install]
+WantedBy=multi-user.target
 """
 
 [bootstrap.files."/etc/greetd/config.toml"]
@@ -98,12 +173,35 @@ content = """
 vt = 1
 
 [default_session]
-command = "/usr/bin/noctalia-greeter"
+command = "/usr/bin/noctalia-greeter-session"
 user = "greeter"
+"""
 
-[initial_session]
-command = "/usr/bin/start-umbriel"
-user = "workstation"
+[bootstrap.files."/etc/pam.d/greetd"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+#%PAM-1.0
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+auth       optional     pam_oo7.so
+account    include      system-local-login
+session    include      system-local-login
+session    optional     pam_oo7.so auto_start
+"""
+
+[bootstrap.files."/etc/pam.d/passwd"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+#%PAM-1.0
+auth		include		system-auth
+account		include		system-auth
+password	include		system-auth
+password	optional	pam_oo7.so
 """
 
 [bootstrap.directories."/home/workstation/.cache"]
@@ -150,7 +248,7 @@ mode = "0755"
 # Services
 # ==========================================
 
-[bootstrap.services."getty@tty1.service"]
+[bootstrap.services."getty@tty1"]
 enabled = false
 state = "stopped"
 
@@ -158,7 +256,21 @@ state = "stopped"
 enabled = true
 state = "running"
 
+[bootstrap.services."mullvad-tailscale-nft"]
+enabled = true
+state = "running"
+
 [bootstrap.services."foot-server.socket"]
+enabled = true
+scope = "user"
+state = "running"
+
+[bootstrap.services."oo7-daemon"]
+enabled = true
+scope = "user"
+state = "running"
+
+[bootstrap.services."ssh-agent"]
 enabled = true
 scope = "user"
 state = "running"
@@ -200,6 +312,15 @@ allow_lockout = true
 [tasks."bootstrap:workstation"]
 depends = ["bootstrap:podman"]
 run = [
+  "ssh-keygen -t ed25519 -a 100 -f ~/.ssh/id_ed25519",
   "systemctl set-default graphical.target",
   "gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark",
 ]
+
+[tasks.eac]
+run = "eac-setup boot"
+
+[tasks.pi-unlock]
+description = "Unlock encrypted Raspberry Pi root over Tailscale"
+interactive = true
+run = 'ssh -b "$(tailscale ip -4)" -t -o UserKnownHostsFile="$HOME/.ssh/known_hosts.initramfs" "root@${TAILNET_PI_INITRAMFS_IP}" cryptroot-unlock'

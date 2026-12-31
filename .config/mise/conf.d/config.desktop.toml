@@ -12,11 +12,14 @@
 # Filesystem
 # ==========================================
 
-[bootstrap.files."/home/workstation/.dotfiles/.config/umbriel/settings/display.toml"]
+[bootstrap.files."/home/workstation/.dotfiles/.config/umbriel/settings/local.toml"]
 owner = "workstation"
 group = "workstation"
 mode = "0644"
 content = """
+[layout]
+extent_presets = [0.25, 0.333, 0.5, 0.75]
+
 [output.DP-4]
 mode = "2560x1440@143.998"
 focus_at_startup = false
@@ -28,6 +31,9 @@ direct_scanout = true
 vrr = "fullscreen"
 tearing = false
 
+[output.DP-4.layout.scrolling]
+default_extent_fraction = 0.333
+
 [output.DP-5]
 mode = "3440x1440@100.000"
 focus_at_startup = true
@@ -38,11 +44,18 @@ bit_depth = 8
 direct_scanout = true
 vrr = "fullscreen"
 tearing = false
-"""
 
-# ==========================================
-# Services
-# ==========================================
+[output.DP-5.layout.scrolling]
+default_extent_fraction = 0.25
+
+[[window_rule]]
+match.app_id = ["^opentubex$", "^sonora$", "^dev[.]zed[.]Zed$"]
+default_scrolling_extent = 0.5
+
+[[window_rule]]
+match.app_id = ["^org[.]coolercontrol[.]CoolerControl$", "^firefox$", "^heroic$"]
+default_scrolling_extent = 0.333
+"""
 
 [bootstrap.files."/etc/udev/rules.d/70-hdd-standby.rules"]
 owner = "root"
@@ -65,6 +78,32 @@ START_HD_IDLE=true
 HD_IDLE_OPTS="-i 0 -c ata -s 1 -a /dev/disk/by-id/ata-WDC_WD10EZEX-00BN5A0_WD-WCC3F7NJHVLE -i 30"
 """
 notify = ["hd-idle"]
+
+[bootstrap.files."/var/lib/noctalia-greeter/greeter.toml"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[appearance]
+password_style = "random"
+hide_logo = true
+
+[clock]
+enabled = false
+
+[output]
+layout = "DP-5:0,0; DP-4:3440,0"
+refresh_rate = "DP-4:144; DP-5:100"
+use_synced_settings = true
+
+[user]
+default = "workstation"
+"""
+notify = ["hd-idle"]
+
+# ==========================================
+# Services
+# ==========================================
 
 [bootstrap.services.hd-idle]
 enabled = true

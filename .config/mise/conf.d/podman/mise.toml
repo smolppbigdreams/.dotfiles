@@ -18,6 +18,11 @@ create_home = true
 shell = "/bin/bash"
 comment = "rootless podman"
 
+[bootstrap.directories."/home/podman/.config/containers/systemd"]
+owner = "podman"
+group = "podman"
+mode = "0755"
+
 [bootstrap.directories."/etc/containers"]
 owner = "root"
 group = "root"

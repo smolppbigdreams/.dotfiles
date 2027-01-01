@@ -45,6 +45,6 @@ mode = "0600"
 content = """
 DOMAIN=https://pi.{{ env.TAILSCALE_NETWORK_NAME }}.ts.net
 ROCKET_PORT=8080
-SIGNUPS_ALLOWED=true
+SIGNUPS_ALLOWED=false
 WEBSOCKET_ENABLED=true
 """

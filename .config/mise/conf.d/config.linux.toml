@@ -68,30 +68,6 @@ table inet mullvad_tailscale {
 }
 """
 
-[bootstrap.files."/etc/systemd/system/mullvad-tailscale-nft.service"]
-owner = "root"
-group = "root"
-mode = "0644"
-content = """
-[Unit]
-Description=Allow Tailscale (100.64.0.0/10) to bypass Mullvad VPN
-DefaultDependencies=no
-Before=network-pre.target
-Wants=network-pre.target
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/usr/bin/nft -f /etc/nftables.d/mullvad-tailscale.nft
-ExecStartPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
-ExecStartPost=/usr/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 5205
-ExecStop=/usr/bin/nft delete table inet mullvad_tailscale
-ExecStopPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
-
-[Install]
-WantedBy=multi-user.target
-"""
-
 # ==========================================
 # Firewall
 # ==========================================

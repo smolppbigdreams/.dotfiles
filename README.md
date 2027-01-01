@@ -63,6 +63,7 @@ mise install
 gh auth login -h github.com -p https -w
 gh auth setup-git
 mise bootstrap
+sudo ufw allow in on tailscale0
 
 umbriel outputs
 # add display settings to config.desktop

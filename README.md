@@ -57,7 +57,7 @@ chmod +x ~/dotfiles/scripts/install.sh \
 ~/dotfiles/scripts/headless.sh \
 ~/dotfiles/scripts/laptop.sh
 
-echo 'env = ["desktop"]' > ~/.dotfiles/.config/mise/miserc.local.toml
+echo 'env = ["pi"]' > ~/.dotfiles/.config/mise/miserc.local.toml
 
 mise install
 gh auth login -h github.com -p https -w

@@ -1,0 +1,50 @@
+[bootstrap.directories."/home/podman/vaultwarden"]
+owner = "podman"
+group = "podman"
+mode = "0750"
+
+[bootstrap.directories."/home/podman/vaultwarden/data"]
+owner = "podman"
+group = "podman"
+mode = "0700"
+
+[bootstrap.files."/home/podman/.config/containers/systemd/vaultwarden.container"]
+owner = "podman"
+group = "podman"
+mode = "0644"
+content = """
+[Unit]
+Description=Vaultwarden container
+After=network-online.target
+
+[Container]
+ContainerName=vaultwarden
+Image=ghcr.io/dani-garcia/vaultwarden:latest
+AutoUpdate=registry
+UserNS=keep-id
+EnvironmentFile=%h/vaultwarden/vaultwarden.env
+Volume=%h/vaultwarden/data:/data:Z
+PublishPort=127.0.0.1:8080:8080
+HealthCmd=/healthcheck.sh
+HealthInterval=120s
+HealthRetries=10
+HealthTimeout=45s
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
+"""
+
+[bootstrap.files."/home/podman/vaultwarden/vaultwarden.env"]
+owner = "podman"
+group = "podman"
+mode = "0600"
+content = """
+DOMAIN=https://pi.{{ env.TAILSCALE_NETWORK_NAME }}.ts.net
+ROCKET_PORT=8080
+SIGNUPS_ALLOWED=false
+WEBSOCKET_ENABLED=true
+"""

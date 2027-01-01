@@ -126,8 +126,8 @@ run = [
 [tasks.vaultwarden]
 run = """
 set -euo pipefail
-systemctl --machine podman@ --user daemon-reload
-systemctl --machine podman@ --user restart vaultwarden.service
-systemctl --machine podman@ --user enable --now podman-auto-update.timer
-tailscale serve --bg --yes http://127.0.0.1:8080
+sudo systemctl --machine podman@ --user daemon-reload
+sudo systemctl --machine podman@ --user restart vaultwarden.service
+sudo systemctl --machine podman@ --user enable --now podman-auto-update.timer
+sudo tailscale serve --bg --yes http://127.0.0.1:8080
 """

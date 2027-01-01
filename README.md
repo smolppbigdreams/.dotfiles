@@ -2,11 +2,6 @@
 
 ## TODO
 
-udev rule (sudo hdparm -y / -z /dev/sda)
-
-set up 1 TB harddrive (videos, pictures, audio)
-set up 500 GB SATA SSD (games)
-
 test fans
 
 ##
@@ -51,7 +46,7 @@ croc send ~/.config/secrets/age.txt
 
 # add public key to .sops.yaml
 
-git clone https://github.com/smallppbigdreams/.dotfiles
+git clone https://github.com/smolppbigdreams/.dotfiles
 cd ~/.dotfiles
 sudo pacman -R croc alacritty age
 

@@ -116,7 +116,7 @@ allow_lockout = true
 "pacman:xdg-user-dirs" = { version = "latest", env = "workstation" }
 
 # Security
-"apt:libsecret" = { version = "latest", env = "server" }
+"apt:libsecret-1-dev" = { version = "latest", env = "server" }
 "pacman:libsecret" = { version = "latest", env = "workstation" }
 "apt:ufw" = { version = "latest", env = "server" }
 "pacman:ufw" = { version = "latest", env = "workstation" }

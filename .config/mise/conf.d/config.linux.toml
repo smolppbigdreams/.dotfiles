@@ -108,7 +108,7 @@ allow_lockout = true
 
 [bootstrap.packages]
 # System
-"apt:build-essentials" = { version = "latest", env = "server" }
+"apt:build-essential" = { version = "latest", env = "server" }
 "pacman:base-devel" = { version = "latest", env = "workstation" }
 "apt:mold" = { version = "latest", env = "server" }
 "pacman:mold" = { version = "latest", env = "workstation" }

@@ -18,12 +18,12 @@ vrr = "fullscreen"
 tearing = false
 """
 
-[bootstrap.directories."/home/workstation/media/documents"]
+[bootstrap.directories."/home/workstation/media/audio"]
 owner = "workstation"
 group = "workstation"
 mode = "0755"
 
-[bootstrap.directories."/home/workstation/media/videos"]
+[bootstrap.directories."/home/workstation/media/documents"]
 owner = "workstation"
 group = "workstation"
 mode = "0755"
@@ -38,7 +38,7 @@ owner = "workstation"
 group = "workstation"
 mode = "0755"
 
-[bootstrap.directories."/home/workstation/media/audio"]
+[bootstrap.directories."/home/workstation/media/videos"]
 owner = "workstation"
 group = "workstation"
 mode = "0755"

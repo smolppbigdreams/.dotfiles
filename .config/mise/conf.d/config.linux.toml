@@ -4,6 +4,7 @@
 
 [dotfiles]
 "~/.gitconfig" = { source = "~/.dotfiles/.gitconfig" }
+"~/.cargo/config.toml" = { source = "~/.dotfiles/.cargo/config.toml" }
 
 "~/.config/atuin" = { source = "~/.dotfiles/.config/atuin" }
 "~/.config/environment.d/10-common-vars.conf" = { source = "~/.dotfiles/.config/environment.d/10-common-vars.conf" }
@@ -16,20 +17,6 @@
 "~/.config/user-dirs.dirs" = { source = "~/.dotfiles/.config/user-dirs.dirs" }
 
 "~/.config/transmission-daemon/remove-seeded.sh" = { source = "~/.dotfiles/.config/transmission-daemon/remove-seeded.sh" }
-
-# ==========================================
-# Services
-# ==========================================
-
-[bootstrap.services.tailscaled]
-enabled = true
-state = "running"
-on_change = "reload_or_restart"
-
-[bootstrap.services.mullvad-daemon]
-enabled = true
-state = "running"
-on_change = "reload_or_restart"
 
 # ==========================================
 # Environment Variables
@@ -55,6 +42,134 @@ CARGO_HOME = "{{ env.HOME }}/.local/share/cargo"
 RUSTUP_HOME = "{{ env.HOME }}/.local/share/rustup"
 
 # ==========================================
+# Filesystem
+# ==========================================
+
+[bootstrap.files."/etc/nftables.d/mullvad-tailscale.nft"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+table inet mullvad_tailscale
+delete table inet mullvad_tailscale
+table inet mullvad_tailscale {
+    chain prerouting {
+        type filter hook prerouting priority mangle; policy accept;
+        iifname "tailscale0" ip saddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+    }
+    chain output {
+        type route hook output priority mangle; policy accept;
+        ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+    }
+    chain output_fix {
+        type filter hook output priority -10; policy accept;
+        ip daddr 100.64.0.0/10 ct mark set 0x00000f41
+    }
+}
+"""
+
+[bootstrap.files."/etc/systemd/system/mullvad-tailscale-nft.service"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Unit]
+Description=Allow Tailscale (100.64.0.0/10) to bypass Mullvad VPN
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nft -f /etc/nftables.d/mullvad-tailscale.nft
+ExecStartPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
+ExecStartPost=/usr/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 5205
+ExecStop=/usr/bin/nft delete table inet mullvad_tailscale
+ExecStopPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
+
+[Install]
+WantedBy=multi-user.target
+"""
+
+# ==========================================
+# Firewall
+# ==========================================
+
+[bootstrap.linux.firewall]
+backend = "ufw"
+default_incoming = "deny"
+default_outgoing = "allow"
+allow_lockout = true
+
+# ==========================================
+# Packages
+# ==========================================
+
+[bootstrap.packages]
+# System
+"apt:xdg-user-dirs" = { version = "latest", env = "server" }
+"pacman:xdg-user-dirs" = { version = "latest", env = "workstation" }
+
+# Security
+"apt:libsecret" = { version = "latest", env = "server" }
+"pacman:libsecret" = { version = "latest", env = "workstation" }
+"apt:ufw" = { version = "latest", env = "server" }
+"pacman:ufw" = { version = "latest", env = "workstation" }
+
+# Media
+"apt:ffmpeg" = { version = "latest", env = "server" }
+"pacman:ffmpeg" = { version = "latest", env = "workstation" }
+"apt:imagemagick" = { version = "latest", env = "server" }
+"pacman:imagemagick" = { version = "latest", env = "workstation" }
+
+# Networking
+"apt:mosh" = { version = "latest", env = "server" }
+"pacman:mosh" = { version = "latest", env = "workstation" }
+"apt:mullvad-vpn" = { version = "latest", env = "server" }
+"pacman:mullvad-vpn-daemon" = { version = "latest", env = "workstation" }
+"apt:nmap" = { version = "latest", env = "server" }
+"pacman:nmap" = { version = "latest", env = "workstation" }
+"apt:tailscale" = { version = "latest", env = "server" }
+"pacman:tailscale" = { version = "latest", env = "workstation" }
+
+# Terminal
+"apt:fish" = { version = "latest", env = "server" }
+"pacman:fish" = { version = "latest", env = "workstation" }
+"apt:foot-terminfo" = { version = "latest", env = "server" }
+"pacman:foot-terminfo" = { version = "latest", env = "workstation" }
+"apt:micro" = { version = "latest", env = "server" }
+"pacman:micro" = { version = "latest", env = "workstation" }
+
+# Transfers
+"apt:rsync" = { version = "latest", env = "server" }
+"pacman:rsync" = { version = "latest", env = "workstation" }
+"apt:transmission-cli" = { version = "latest", env = "server" }
+"pacman:transmission-cli" = { version = "latest", env = "workstation" }
+"apt:yt-dlp" = { version = "latest", env = "server" }
+"pacman:yt-dlp" = { version = "latest", env = "workstation" }
+"apt:wget" = { version = "latest", env = "server" }
+"pacman:wget" = { version = "latest", env = "workstation" }
+
+# ==========================================
+# Services
+# ==========================================
+
+[bootstrap.services.mullvad-daemon]
+enabled = true
+state = "running"
+on_change = "reload_or_restart"
+
+[bootstrap.services."mullvad-tailscale-nft"]
+enabled = true
+state = "running"
+
+[bootstrap.services.tailscaled]
+enabled = true
+state = "running"
+on_change = "reload_or_restart"
+
+# ==========================================
 # Settings
 # ==========================================
 
@@ -67,13 +182,5 @@ sops.age_key_file = "{{ env.HOME }}/.config/secrets/age.txt"
 # ==========================================
 
 [tasks.bootstrap]
-depends = ["bootstrap:linux"]
 dir = "{{ env.HOME }}/.dotfiles"
-run = ["hk install --mise"]
-
-[tasks."bootstrap:linux"]
-run = [
-  "tldr --update",
-  "mkdir -p $HOME/.config/secrets",
-  "test -f $HOME/.config/secrets/age.txt || age-keygen -o $HOME/.config/secrets/age.txt",
-]
+run = ["hk install --mise", "tldr --update"]

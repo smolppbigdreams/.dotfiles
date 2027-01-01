@@ -8,3 +8,5 @@ miserc.local.toml
 /target
 locks
 xdg-desktop-portal
+
+*dump.md

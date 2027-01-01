@@ -2,17 +2,6 @@
 description = "Check secrets encryption"
 run = "[ \"$(sops filestatus .config/secrets/secrets.yaml | dasel -i json 'encrypted')\" = \"true\" ]"
 
-[clean]
-description = "Prune unused tool versions and clear cache"
-silent = true
-run = [
-  """
-    mise prune -y
-    mise cache prune
-    transmission-remote -t all --remove
-    """
-]
-
 [mullvad]
 description = "Setup Mullvad VPN"
 run = [

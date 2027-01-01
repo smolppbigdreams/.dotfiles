@@ -27,7 +27,6 @@ if status is-interactive
     alias ....='cd ../../..'
     alias .....='cd ../../../..'
     alias ......='cd ../../../../..'
-    alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
     alias jctl="journalctl -p 3 -xb"
 
     abbr -a --position anywhere -- --help '--help | bat -plhelp'

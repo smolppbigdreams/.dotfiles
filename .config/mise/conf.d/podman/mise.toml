@@ -1,6 +1,13 @@
 [bootstrap.packages]
 "apt:podman" = { version = "latest", env = "server" }
+"apt:passt" = { version = "latest", env = "server" }
+"apt:uidmap" = { version = "latest", env = "server" }
+"apt:argon2" = { version = "latest", env = "server" }
+
 "pacman:podman" = { version = "latest", env = "workstation" }
+"pacman:passt" = { version = "latest", env = "workstation" }
+"pacman:shadow" = { version = "latest", env = "workstation" }
+"pacman:argon2" = { version = "latest", env = "workstation" }
 
 [bootstrap.groups.podman]
 system = false

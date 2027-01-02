@@ -6,6 +6,7 @@ chooser_hidden_last = false
 chooser_sort_by = "name"
 chooser_sort_descending = false
 hidden_last = true
+show_hidden = true
 show_preview = false
 show_sidebar = true
 view_mode = "grid"

@@ -1,3 +1,7 @@
+# ==========================================
+# Filesystem
+# ==========================================
+
 [bootstrap.directories."/home/podman/vaultwarden"]
 owner = "podman"
 group = "podman"

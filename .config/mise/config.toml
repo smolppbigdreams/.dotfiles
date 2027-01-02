@@ -1,3 +1,7 @@
+# ==========================================
+# Tools
+# ==========================================
+
 [tools]
 age = "1.4.0"
 atuin = "18.29.0"
@@ -38,6 +42,10 @@ tombi = "1.12.11"
 uv = "0.14.0"
 zoxide = "0.11.0"
 
+# ==========================================
+# Environment Variables
+# ==========================================
+
 [env]
 CARGO_PROFILE_DEV_CODEGEN_BACKEND = "cranelift"
 CARGO_TERM_COLOR = "always"
@@ -46,6 +54,10 @@ FZF_DEFAULT_COMMAND = "rg --files --follow --hidden --glob '!{.git/*}'"
 MANPAGER = "bat -plman"
 RUST_BACKTRACE = "1"
 RUSTFLAGS = "-C link-arg=-fuse-ld=mold -Zshare-generics=y"
+
+# ==========================================
+# Settings
+# ==========================================
 
 [settings]
 cargo.binstall_native = true
@@ -56,6 +68,10 @@ lockfile = true
 sops.rops = false
 task.output = "interleave"
 task.quiet = true
+
+# ==========================================
+# Tasks
+# ==========================================
 
 [task_config]
 includes = ["{{ config_root }}/.config/mise/tasks.toml"]

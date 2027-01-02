@@ -2,22 +2,6 @@
 # Filesystem
 # ==========================================
 
-[bootstrap.files."/home/workstation/.dotfiles/.config/umbriel/settings/display.toml"]
-owner = "workstation"
-group = "workstation"
-mode = "0644"
-content = """
-[output.eDP-1]
-mode = "2160x1440@60.001"
-hdr = "off"
-color_profile = "none"
-sdr_gamut = "native"
-bit_depth = 8
-direct_scanout = true
-vrr = "fullscreen"
-tearing = false
-"""
-
 [bootstrap.directories."/home/workstation/media/audio"]
 owner = "workstation"
 group = "workstation"
@@ -42,3 +26,19 @@ mode = "0755"
 owner = "workstation"
 group = "workstation"
 mode = "0755"
+
+[bootstrap.files."/home/workstation/.dotfiles/.config/umbriel/settings/display.toml"]
+owner = "workstation"
+group = "workstation"
+mode = "0644"
+content = """
+[output.eDP-1]
+mode = "2160x1440@60.001"
+hdr = "off"
+color_profile = "none"
+sdr_gamut = "native"
+bit_depth = 8
+direct_scanout = true
+vrr = "fullscreen"
+tearing = false
+"""

@@ -9,39 +9,6 @@
 # Filesystem
 # ==========================================
 
-[bootstrap.files."/etc/systemd/system/mullvad-tailscale-nft.service"]
-owner = "root"
-group = "root"
-mode = "0644"
-content = """
-[Unit]
-Description=Allow Tailscale (100.64.0.0/10) to bypass Mullvad VPN
-DefaultDependencies=no
-Before=network-pre.target
-Wants=network-pre.target
-
-[Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/usr/sbin/nft -f /etc/nftables.d/mullvad-tailscale.nft
-ExecStartPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
-ExecStartPost=/usr/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 5205
-ExecStop=/usr/bin/nft delete table inet mullvad_tailscale
-ExecStopPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
-
-[Install]
-WantedBy=multi-user.target
-"""
-
-[bootstrap.files."/etc/systemd/system/transmission-daemon.service.d/user.conf"]
-owner = "root"
-group = "root"
-mode = "0644"
-content = """
-[Service]
-User=server
-"""
-
 [bootstrap.directories."/home/server/.cache"]
 owner = "server"
 group = "server"
@@ -102,6 +69,39 @@ owner = "server"
 group = "server"
 mode = "0755"
 
+[bootstrap.files."/etc/systemd/system/mullvad-tailscale-nft.service"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Unit]
+Description=Allow Tailscale (100.64.0.0/10) to bypass Mullvad VPN
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/mullvad-tailscale.nft
+ExecStartPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
+ExecStartPost=/usr/bin/ip rule add to 100.64.0.0/10 lookup 52 priority 5205
+ExecStop=/usr/bin/nft delete table inet mullvad_tailscale
+ExecStopPost=-/usr/bin/ip rule del to 100.64.0.0/10 lookup 52 priority 5205
+
+[Install]
+WantedBy=multi-user.target
+"""
+
+[bootstrap.files."/etc/systemd/system/transmission-daemon.service.d/user.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Service]
+User=server
+"""
+
 # ==========================================
 # Packages
 # ==========================================
@@ -128,6 +128,5 @@ run = """
 set -euo pipefail
 sudo systemctl --machine podman@ --user daemon-reload
 sudo systemctl --machine podman@ --user restart vaultwarden.service
-sudo systemctl --machine podman@ --user enable --now podman-auto-update.timer
 sudo tailscale serve --bg --yes http://127.0.0.1:8080
 """

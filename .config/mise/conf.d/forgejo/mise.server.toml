@@ -1,0 +1,144 @@
+# ==========================================
+# Users
+# ==========================================
+
+[bootstrap.groups.runner]
+system = false
+
+[bootstrap.users.runner]
+group = "runner"
+create_home = true
+shell = "/bin/bash"
+comment = "forgejo actions runner"
+
+# ==========================================
+# Filesystem
+# ==========================================
+
+[bootstrap.directories."/home/podman/forgejo"]
+owner = "podman"
+group = "podman"
+mode = "0750"
+
+[bootstrap.directories."/home/runner/.config"]
+owner = "runner"
+group = "runner"
+mode = "0755"
+
+[bootstrap.directories."/home/runner/.config/containers"]
+owner = "runner"
+group = "runner"
+mode = "0755"
+
+[bootstrap.directories."/home/runner/.config/containers/systemd"]
+owner = "runner"
+group = "runner"
+mode = "0755"
+
+[bootstrap.directories."/home/runner/forgejo-runner"]
+owner = "runner"
+group = "runner"
+mode = "0750"
+
+[bootstrap.files."/home/podman/forgejo.env"]
+owner = "podman"
+group = "podman"
+mode = "0600"
+content = """
+FORGEJO__server__DOMAIN=pi.{{ env.TAILSCALE_NETWORK_NAME }}.ts.net
+FORGEJO__server__SSH_DOMAIN=pi.{{ env.TAILSCALE_NETWORK_NAME }}.ts.net
+FORGEJO__server__ROOT_URL=https://pi.{{ env.TAILSCALE_NETWORK_NAME }}.ts.net:8443/
+FORGEJO__server__HTTP_PORT=3000
+FORGEJO__server__SSH_PORT=2222
+FORGEJO__server__SSH_LISTEN_PORT=2222
+FORGEJO__server__LFS_START_SERVER=true
+FORGEJO__security__REVERSE_PROXY_LIMIT=1
+FORGEJO__security__REVERSE_PROXY_TRUSTED_PROXIES=127.0.0.0/8,::1/128
+FORGEJO__service__DISABLE_REGISTRATION=true
+FORGEJO__service__ENABLE_NOTIFY_MAIL=true
+FORGEJO__actions__ENABLED=true
+FORGEJO__mailer__ENABLED=true
+FORGEJO__mailer__PROTOCOL=smtp+starttls
+FORGEJO__mailer__SMTP_ADDR={{ env.FORGEJO_SMTP_ADDR }}
+FORGEJO__mailer__SMTP_PORT=587
+FORGEJO__mailer__USER={{ env.FORGEJO_SMTP_USER }}
+FORGEJO__mailer__PASSWD={{ env.FORGEJO_SMTP_PASSWD }}
+FORGEJO__mailer__FROM={{ env.FORGEJO_SMTP_FROM }}
+FORGEJO__mailer__SUBJECT_PREFIX=[Forgejo]
+FORGEJO__log__LEVEL=Info
+"""
+
+[bootstrap.files."/home/podman/forgejo.secrets.env"]
+owner = "podman"
+group = "podman"
+mode = "0600"
+content = """
+FORGEJO__security__SECRET_KEY={{ env.FORGEJO_SECRET_KEY }}
+FORGEJO__security__INTERNAL_TOKEN={{ env.FORGEJO_INTERNAL_TOKEN }}
+FORGEJO__oauth2__JWT_SECRET={{ env.FORGEJO_JWT_SECRET }}
+FORGEJO__server__LFS_JWT_SECRET={{ env.FORGEJO_LFS_JWT_SECRET }}
+"""
+
+[bootstrap.files."/home/podman/.config/containers/systemd/forgejo.container"]
+owner = "podman"
+group = "podman"
+mode = "0644"
+content = """
+[Unit]
+Description=Forgejo container
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=forgejo
+Image=codeberg.org/forgejo/forgejo:17-rootless
+AutoUpdate=registry
+UserNS=keep-id:uid=1000,gid=1000
+EnvironmentFile=%h/forgejo.env
+EnvironmentFile=%h/forgejo.secrets.env
+Volume=%h/forgejo:/var/lib/gitea:Z
+PublishPort=127.0.0.1:3000:3000
+PublishPort=127.0.0.1:2222:2222
+HealthCmd=/usr/bin/curl -fsS http://127.0.0.1:3000/api/healthz
+HealthInterval=60s
+HealthTimeout=5s
+HealthStartPeriod=30s
+HealthRetries=5
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
+"""
+
+# ==========================================
+# Tasks
+# ==========================================
+
+[tasks.forgejo]
+run = """
+set -euo pipefail
+
+sudo systemctl --machine podman@ --user daemon-reload
+sudo systemctl --machine podman@ --user restart forgejo.service
+
+sudo tailscale serve --bg --yes --https=8443 http://127.0.0.1:3000
+sudo tailscale serve --bg --yes --tcp=2222 tcp://localhost:2222
+"""
+
+[tasks."bootstrap:forgejo"]
+run = """
+set -euo pipefail
+
+if ! grep -qE '^runner:' /etc/subuid 2>/dev/null; then
+  printf 'runner:200000:65536\n' >> /etc/subuid
+fi
+if ! grep -qE '^runner:' /etc/subgid 2>/dev/null; then
+  printf 'runner:200000:65536\n' >> /etc/subgid
+fi
+if command -v loginctl >/dev/null 2>&1; then
+  loginctl enable-linger runner
+fi
+"""

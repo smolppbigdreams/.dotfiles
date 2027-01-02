@@ -23,6 +23,46 @@
 # Filesystem
 # ==========================================
 
+[bootstrap.directories."/home/workstation/.cache"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/.config"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/.local/share"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/.local/state"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/media/games/saves/renpy"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/downloads"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
+[bootstrap.directories."/home/workstation/projects"]
+owner = "workstation"
+group = "workstation"
+mode = "0755"
+
 [bootstrap.files."/home/workstation/.config/autostart/com.flectar.mail.desktop"]
 owner = "workstation"
 group = "workstation"
@@ -112,46 +152,6 @@ content = """
 [Service]
 User=workstation
 """
-
-[bootstrap.directories."/home/workstation/.cache"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/.config"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/.local/share"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/.local/state"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/media"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/media/games/saves/renpy"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/downloads"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
-
-[bootstrap.directories."/home/workstation/projects"]
-owner = "workstation"
-group = "workstation"
-mode = "0755"
 
 # ==========================================
 # Packages
@@ -249,11 +249,6 @@ enabled = true
 state = "running"
 
 [bootstrap.services."oo7-daemon"]
-enabled = true
-scope = "user"
-state = "running"
-
-[bootstrap.services."ssh-agent"]
 enabled = true
 scope = "user"
 state = "running"

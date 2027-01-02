@@ -1,13 +1,6 @@
-[bootstrap.packages]
-"apt:podman" = { version = "latest", env = "server" }
-"apt:passt" = { version = "latest", env = "server" }
-"apt:uidmap" = { version = "latest", env = "server" }
-"apt:argon2" = { version = "latest", env = "server" }
-
-"pacman:podman" = { version = "latest", env = "workstation" }
-"pacman:passt" = { version = "latest", env = "workstation" }
-"pacman:shadow" = { version = "latest", env = "workstation" }
-"pacman:argon2" = { version = "latest", env = "workstation" }
+# ==========================================
+# Users
+# ==========================================
 
 [bootstrap.groups.podman]
 system = false
@@ -17,6 +10,10 @@ group = "podman"
 create_home = true
 shell = "/bin/bash"
 comment = "rootless podman"
+
+# ==========================================
+# Filesystem
+# ==========================================
 
 [bootstrap.directories."/home/podman/.config"]
 owner = "podman"
@@ -78,6 +75,25 @@ content = """
 Delegate=cpu cpuset io memory pids
 """
 
+# ==========================================
+# Packages
+# ==========================================
+
+[bootstrap.packages]
+"apt:podman" = { version = "latest", env = "server" }
+"apt:passt" = { version = "latest", env = "server" }
+"apt:uidmap" = { version = "latest", env = "server" }
+"apt:argon2" = { version = "latest", env = "server" }
+
+"pacman:podman" = { version = "latest", env = "workstation" }
+"pacman:passt" = { version = "latest", env = "workstation" }
+"pacman:shadow" = { version = "latest", env = "workstation" }
+"pacman:argon2" = { version = "latest", env = "workstation" }
+
+# ==========================================
+# Tasks
+# ==========================================
+
 [tasks."bootstrap:podman"]
 run = """
 set -euo pipefail
@@ -85,12 +101,13 @@ set -euo pipefail
 if ! grep -qE '^podman:' /etc/subuid 2>/dev/null; then
   printf 'podman:100000:65536\n' >> /etc/subuid
 fi
-
 if ! grep -qE '^podman:' /etc/subgid 2>/dev/null; then
   printf 'podman:100000:65536\n' >> /etc/subgid
 fi
-
 if command -v loginctl >/dev/null 2>&1 && [ ! -e /var/lib/systemd/linger/podman ]; then
   loginctl enable-linger podman
+fi
+if ! sudo systemctl --machine podman@ --user is-enabled --quiet podman-auto-update.timer 2>/dev/null; then
+  sudo systemctl --machine podman@ --user enable --now podman-auto-update.timer
 fi
 """

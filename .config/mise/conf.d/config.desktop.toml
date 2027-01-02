@@ -1,14 +1,4 @@
 # ==========================================
-# Packages & Tools
-# ==========================================
-
-[bootstrap.packages]
-"pacman:openrgb" = "latest"
-"pacman:ddcutil" = "latest"
-"aur:it87-dkms-git" = "latest"
-"aur:hd-idle-go" = "latest"
-
-# ==========================================
 # Filesystem
 # ==========================================
 
@@ -100,6 +90,16 @@ use_synced_settings = true
 default = "workstation"
 """
 notify = ["hd-idle"]
+
+# ==========================================
+# Packages
+# ==========================================
+
+[bootstrap.packages]
+"pacman:openrgb" = "latest"
+"pacman:ddcutil" = "latest"
+"aur:it87-dkms-git" = "latest"
+"aur:hd-idle-go" = "latest"
 
 # ==========================================
 # Services

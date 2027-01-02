@@ -122,6 +122,10 @@ allow_lockout = true
 "pacman:micro" = { version = "latest", env = "workstation" }
 
 # Transfers
+"apt:git" = { version = "latest", env = "server" }
+"pacman:git" = { version = "latest", env = "workstation" }
+"apt:git-lfs" = { version = "latest", env = "server" }
+"pacman:git-lfs" = { version = "latest", env = "workstation" }
 "apt:rsync" = { version = "latest", env = "server" }
 "pacman:rsync" = { version = "latest", env = "workstation" }
 "apt:transmission-cli" = { version = "latest", env = "server" }

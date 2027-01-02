@@ -119,13 +119,15 @@ run = ["mise run bootstrap:forgejo"]
 
 [tasks.clean]
 silent = true
-run = [
-  """
+run = ["""
     mise prune -y
     mise cache prune
     transmission-remote -t all --remove
-    """
-]
+    """]
+
+[tasks.sync]
+dir = "{{ env.HOME }}/.dotfiles"
+run = ["git fetch origin && git pull --ff-only"]
 
 [tasks.vaultwarden]
 run = """

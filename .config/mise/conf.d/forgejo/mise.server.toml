@@ -133,12 +133,12 @@ run = """
 set -euo pipefail
 
 if ! grep -qE '^runner:' /etc/subuid 2>/dev/null; then
-  printf 'runner:200000:65536\n' >> /etc/subuid
+  sudo printf 'runner:200000:65536\n' >> /etc/subuid
 fi
 if ! grep -qE '^runner:' /etc/subgid 2>/dev/null; then
-  printf 'runner:200000:65536\n' >> /etc/subgid
+  sudo printf 'runner:200000:65536\n' >> /etc/subgid
 fi
 if command -v loginctl >/dev/null 2>&1; then
-  loginctl enable-linger runner
+  sudo loginctl enable-linger runner
 fi
 """

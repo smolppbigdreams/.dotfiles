@@ -99,13 +99,13 @@ run = """
 set -euo pipefail
 
 if ! grep -qE '^podman:' /etc/subuid 2>/dev/null; then
-  printf 'podman:100000:65536\n' >> /etc/subuid
+  sudo printf 'podman:100000:65536\n' >> /etc/subuid
 fi
 if ! grep -qE '^podman:' /etc/subgid 2>/dev/null; then
-  printf 'podman:100000:65536\n' >> /etc/subgid
+  sudo printf 'podman:100000:65536\n' >> /etc/subgid
 fi
 if command -v loginctl >/dev/null 2>&1 && [ ! -e /var/lib/systemd/linger/podman ]; then
-  loginctl enable-linger podman
+  sudo loginctl enable-linger podman
 fi
 if ! sudo systemctl --machine podman@ --user is-enabled --quiet podman-auto-update.timer 2>/dev/null; then
   sudo systemctl --machine podman@ --user enable --now podman-auto-update.timer

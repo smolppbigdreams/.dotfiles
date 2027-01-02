@@ -113,6 +113,10 @@ User=server
 # Tasks
 # ==========================================
 
+[tasks."bootstrap:env"]
+depends = ["bootstrap:podman"]
+run = ["mise run bootstrap:forgejo"]
+
 [tasks.clean]
 silent = true
 run = [

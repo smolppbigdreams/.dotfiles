@@ -167,4 +167,4 @@ sops.age_key_file = "{{ env.HOME }}/.config/secrets/age.txt"
 
 [tasks.bootstrap]
 dir = "{{ env.HOME }}/.dotfiles"
-run = ["hk install --mise", "tldr --update"]
+run = ["hk install --mise", "tldr --update", "mise run bootstrap:env"]

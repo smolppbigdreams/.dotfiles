@@ -257,10 +257,6 @@ state = "running"
 enabled = true
 state = "running"
 
-# ==========================================
-# Tasks
-# ==========================================
-
 [bootstrap.linux.systemd.units.ludusavi-backup]
 type = "oneshot"
 exec_start = "/usr/bin/ludusavi backup --force --path %h/media/games/saves"
@@ -272,8 +268,15 @@ on_calendar = "daily"
 persistent = true
 unit = "ludusavi-backup"
 
-[tasks."bootstrap:workstation"]
+# ==========================================
+# Tasks
+# ==========================================
+
+[tasks."bootstrap:env"]
 depends = ["bootstrap:podman"]
+run = ["echo 'LGTM!'"]
+
+[tasks."bootstrap:manual"]
 run = [
   "ssh-keygen -t ed25519 -a 100 -f ~/.ssh/id_ed25519",
   "systemctl set-default graphical.target",
